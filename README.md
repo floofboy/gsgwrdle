@@ -16,7 +16,7 @@ cd gsgwrdle
 npm install
 npm start
 ```
-3. Go to [localhost:5173](http://localhost:5173).
+3. Go to [localhost:13666](http://localhost:13666).
 
 ## Licensing
 
