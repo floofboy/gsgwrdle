@@ -15,7 +15,7 @@ export function GameShareResults({
 }) {
   const [copied, setCopied] = useState(false);
   const results = [
-    `GSGWrdle #${days}: ${game.failed ? 'X' : game.guesses.length}/${MAX_GUESSES}`,
+    `GSGWrdle #${days + 1}: ${game.failed ? 'X' : game.guesses.length}/${MAX_GUESSES}`,
     '📝⚔️🔢🧑‍💼🏢',
   ];
   for (const guess of game.guesses) {

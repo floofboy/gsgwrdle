@@ -12,28 +12,28 @@ type EventHandler = (event: React.ChangeEvent<HTMLInputElement>) => void;
 const FIELD_STYLE_OVERRIDES = {
   minWidth: 125,
   width: '100%',
-  fontFamily: 'Galmuri14, sans-serif;',
+  fontFamily: 'Galmuri11, sans-serif;',
   '& .MuiSelect-select': {
-    fontFamily: 'Galmuri14, sans-serif;',
+    fontFamily: 'Galmuri11, sans-serif;',
   },
   color: 'white',
   '.MuiSvgIcon-root': {
     color: 'white',
   },
   '& .MuiFormHelperText-root': {
-    fontFamily: 'Galmuri14, sans-serif;',
+    fontFamily: 'Galmuri11, sans-serif;',
     margin: 0,
     fontSize: 'small !important;',
   },
   '& .MuiInputBase-input': {
-    fontFamily: 'Galmuri14, sans-serif;',
+    fontFamily: 'Galmuri11, sans-serif;',
     color: 'white',
   },
   '& .MuiFormHelperText-root:not(.Mui-error)': {
     color: 'rgba(255, 255, 255, 0.7)',
   },
   '& .MuiInputLabel-root': {
-    fontFamily: 'Galmuri14, sans-serif;',
+    fontFamily: 'Galmuri11, sans-serif;',
     color: 'white',
   },
   '.MuiOutlinedInput-notchedOutline': {
@@ -95,7 +95,7 @@ export default function GameGuessForm({
                         backgroundColor: '#12234a',
                         color: 'white',
                         '& .MuiMenuItem-root': {
-                          fontFamily: 'Galmuri14, sans-serif;',
+                          fontFamily: 'Galmuri11, sans-serif;',
                           '&:hover': {
                             backgroundColor: 'rgba(255, 255, 255, 0.12)',
                           },

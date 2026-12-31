@@ -28,8 +28,9 @@ import UpIcon from '@mui/icons-material/KeyboardArrowUp';
 import InfoIcon from '@mui/icons-material/Info';
 import { GameShareResults } from './GameShareResults';
 import { MAX_GUESSES } from '../helpers/gameHelper';
+import { DateTime } from 'luxon';
+import GameCountdown from './GameCountdown';
 
-const MILLISECONDS_PER_DAY = 1000 * 60 * 60 * 24;
 const QUOTES = {
   kr: {
     open: '“',
@@ -64,35 +65,22 @@ export default function Game() {
   );
   const [game, setGame] = gameHookValue;
 
-  const daysSinceBase = (date: Date = new Date()) => {
-    const currentDate = new Date();
-    let normalizedDate = new Date(date);
-    if (
-      normalizedDate.getFullYear() !== currentDate.getFullYear() ||
-      normalizedDate.getMonth() !== currentDate.getMonth() ||
-      normalizedDate.getDate() !== currentDate.getDate()
-    ) {
-      normalizedDate = currentDate;
-      setGame({
-        date: currentDate.toISOString(),
-        complete: false,
-        guesses: [],
-      });
+  const calculateDateDifferences = (date?: string) => {
+    const currentDate = DateTime.utc();
+    const storedDate = date
+      ? DateTime.fromISO(date, { zone: 'utc', setZone: true })
+      : currentDate;
+    const daysSinceStored = currentDate.diff(storedDate, 'days').days;
+    if (daysSinceStored < 0 || daysSinceStored > 1) {
+      setGame({ ...game, ...getDefaultGameContext() });
     }
 
-    normalizedDate.setHours(
-      BASE_DATE.getHours(),
-      BASE_DATE.getMinutes(),
-      BASE_DATE.getSeconds(),
-      BASE_DATE.getMilliseconds(),
-    );
-
-    return Math.floor(
-      (normalizedDate.getTime() - BASE_DATE.getTime()) / MILLISECONDS_PER_DAY,
-    );
+    const daysSinceBase = currentDate.diff(BASE_DATE, 'days').days;
+    return Math.floor(daysSinceBase);
   };
-  const days = daysSinceBase(new Date(game.date));
-  const todaysDialogue = DIALOGUES[days % DIALOGUES.length];
+
+  const today = calculateDateDifferences(game.date);
+  const todaysDialogue = DIALOGUES[today % DIALOGUES.length];
   const todaysChapter = CHAPTERS[todaysDialogue.chapter];
   const todaysAffiliations = new Set(
     CHARACTER_AFFILIATIONS[todaysDialogue.character],
@@ -146,6 +134,15 @@ export default function Game() {
 
     if (chapterNumberIsInvalid(chapter)) {
       errors.chapter = `Chapter must be in between 1-${LATEST_CHAPTER}`;
+    }
+
+    if (
+      game.guesses?.some(
+        (guess) => guess.chapter === chapter && guess.character === character,
+      )
+    ) {
+      errors.chapter = 'You\'ve already made this guess.';
+      errors.character = ' ';
     }
 
     if (Object.values(errors).length) {
@@ -238,7 +235,7 @@ export default function Game() {
       />
       <Box className="quotes">
         <h4>
-          Game #{days}: {new Date().toLocaleDateString('en-ca')}
+          Game #{today + 1}: {new Date().toLocaleDateString('en-ca')}
         </h4>
         <h2>{formatQuote(todaysDialogue, 'eng')}</h2>
         <h3>{formatQuote(todaysDialogue, 'kr')}</h3>
@@ -352,22 +349,6 @@ export default function Game() {
                 errorsByField={errorsByField}
               />
             )}
-            {game.complete && (
-              <TableRow className="guess">
-                <TableCell colSpan={2}>
-                  <span className="results failed">
-                    <p>{completionMessage}</p>
-                    <p>
-                      <GameShareResults
-                        days={days}
-                        answer={todaysDialogue}
-                        game={game}
-                      />
-                    </p>
-                  </span>
-                </TableCell>
-              </TableRow>
-            )}
             {game.failed && (
               <TableRow className="guess failed">
                 <TableCell style={{ verticalAlign: 'top' }}>
@@ -384,6 +365,33 @@ export default function Game() {
                   </p>
                 </TableCell>
               </TableRow>
+            )}
+            {game.complete && (
+              <>
+                <TableRow className="guess">
+                  <TableCell colSpan={2}>
+                    <Box className="results">
+                      <Box>{completionMessage}</Box>
+                      <Box>
+                        <GameShareResults
+                          days={today}
+                          answer={todaysDialogue}
+                          game={game}
+                        />
+                      </Box>
+                    </Box>
+                  </TableCell>
+                </TableRow>
+                <TableRow className="guess">
+                  <TableCell colSpan={2}>
+                    <GameCountdown
+                      today={today}
+                      game={game}
+                      setGame={setGame}
+                    />
+                  </TableCell>
+                </TableRow>
+              </>
             )}
           </TableBody>
           {!game.failed && !game.complete && (

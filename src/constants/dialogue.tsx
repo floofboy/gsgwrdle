@@ -9,22 +9,10 @@ export interface Dialogue {
 
 export const DIALOGUES: Dialogue[] = [
   {
-    kr: '[전화기가 고장 난다고 저녁 약속이 취소될까요? 우편함을 부순다고 청구서가 사라질까요? 연서를 찢는다고 연인이 헤어질까요? 우린 이미 답을 알고 있습니다.]',
-    eng: '[Will a dinner date be canceled just because the phone breaks? Will a bill disappear just because you smash the mailbox? Will a lover break up with you just because you tear up a love letter? We already know the answers.]',
-    chapter: 119,
-    character: Characters.Braun,
-  },
-  {
     kr: '애초부터 안 믿었던 거였군요.',
     eng: 'You never believed me from the start, did you?',
     chapter: 353,
     character: Characters.KSE,
-  },
-  {
-    kr: '편안히 돌아가세요. 내담자님.',
-    eng: 'Please go home and rest, Client-nim.',
-    chapter: 346,
-    character: Characters.HYW,
   },
   {
     kr: '무사히 돌아가십시오. 시민님.',
@@ -33,10 +21,22 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.Choi,
   },
   {
-    kr: '어쨌든… 예. 지방 출장 가려고 열차를 탔더니 바다 위를 달리고 있었다고요.',
-    eng: 'Anyway… Yeah. I got on a train to go on a business trip to the countryside, and it turned out I was riding over the ocean.',
-    chapter: 121,
-    character: Characters.JNS,
+    kr: '편안히 돌아가세요. 내담자님.',
+    eng: 'Please go home and rest, Client-nim.',
+    chapter: 346,
+    character: Characters.HYW,
+  },
+  {
+    kr: '[중요한 건 언제까지나 마음에 작은 등불을 켜두는 거지. 아, 내가 길을 잘못 들었구나. 하면 돌이킬 수 있도록 때때로 땅바닥을 확인하는 거란다.]',
+    eng: '[The important thing is to always keep a little light burning in your heart. If you ever realize, ‘Ah, I’ve lost my way,’ then sometimes you need to check your footing so you can turn back.]',
+    chapter: 165,
+    character: Characters.PHR,
+  },
+  {
+    kr: '본래 청렴한 존재가 그런 삿된 약속에 속아 넘어가기 쉽지. 인간의 악의를 잘 모르기 때문이야.',
+    eng: 'It\'s easy for someone who is inherently honest to be taken in by deceitful promises. It\'s because they don\'t fully understand human malice.',
+    chapter: 223,
+    character: Characters.Haegeum,
   },
   {
     kr: (
@@ -61,12 +61,6 @@ export const DIALOGUES: Dialogue[] = [
     eng: '…But it’s pink?',
     chapter: 190,
     character: Characters.Choi,
-  },
-  {
-    kr: '본래 청렴한 존재가 그런 삿된 약속에 속아 넘어가기 쉽지. 인간의 악의를 잘 모르기 때문이야.',
-    eng: 'It\'s easy for someone who is inherently honest to be taken in by deceitful promises. It\'s because they don\'t fully understand human malice.',
-    chapter: 223,
-    character: Characters.Haegeum,
   },
   {
     kr: '정말로, 단 한치도 벗어날 곳이 없다. 도망갈 곳이 없어! 인간의 존엄성을 지키려면 늦기 전에 자살하는 편이 나을 것 같…',
@@ -579,12 +573,6 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.JNS,
   },
   {
-    kr: '[중요한 건 언제까지나 마음에 작은 등불을 켜두는 거지. 아, 내가 길을 잘못 들었구나. 하면 돌이킬 수 있도록 때때로 땅바닥을 확인하는 거란다.]',
-    eng: '[The important thing is to always keep a little light burning in your heart. If you ever realize, ‘Ah, I’ve lost my way,’ then sometimes you need to check your footing so you can turn back.]',
-    chapter: 165,
-    character: Characters.PHR,
-  },
-  {
     kr: '음··· 그냥··· 삼킬까···? 부스러기도 안 남기고··· 먹으면 될 것 같은데···?',
     eng: 'Hmm... Should I just... swallow it...? Without leaving a single crumb... I guess I could just eat it...?',
     chapter: 272,
@@ -601,6 +589,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: '-Huh? Participate in an educational demonstration? What on earth does that even mean... I\'m in the business of interviewing teachers, not teaching kids. For heaven\'s sake!',
     chapter: 61,
     character: Characters.Braun,
+  },
+  {
+    kr: '어쨌든… 예. 지방 출장 가려고 열차를 탔더니 바다 위를 달리고 있었다고요.',
+    eng: 'Anyway… Yeah. I got on a train to go on a business trip to the countryside, and it turned out I was riding over the ocean.',
+    chapter: 121,
+    character: Characters.JNS,
   },
   {
     kr: '맨날 맞았잖아요! 솔음 씨가 한 추리가 매번 맞았는데! 이제 와서 그런 말을 뭐 하러······',
@@ -999,6 +993,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'I wish there were only good people left in the world.',
     chapter: 354,
     character: Characters.LSH,
+  },
+  {
+    kr: '[전화기가 고장 난다고 저녁 약속이 취소될까요? 우편함을 부순다고 청구서가 사라질까요? 연서를 찢는다고 연인이 헤어질까요? 우린 이미 답을 알고 있습니다.]',
+    eng: '[Will a dinner date be canceled just because the phone breaks? Will a bill disappear just because you smash the mailbox? Will a lover break up with you just because you tear up a love letter? We already know the answers.]',
+    chapter: 119,
+    character: Characters.Braun,
   },
   {
     kr: '아 뭐 그거야··· 인간이 죽는 게 친환경은 맞으니까 뭐 상관없는데요.',

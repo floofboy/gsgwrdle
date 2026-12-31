@@ -2,9 +2,10 @@ import { ARC_CHAPTERS } from './arc-chapters';
 import { Arcs, type Arc } from './enums/Arcs';
 import { Parts, type Part } from './enums/Parts';
 import { PART_CHAPTERS } from './part-chapters';
+import { DateTime } from 'luxon';
 
 export const LATEST_CHAPTER = 407;
-export const BASE_DATE = new Date('2026-12-29');
+export const BASE_DATE = DateTime.utc(2026, 12, 29);
 
 export const CHAPTERS: Array<{ part: Part; arc: Arc }> = [
   { part: Parts.One, arc: Arcs.WelcometoAbyssTranspo },
