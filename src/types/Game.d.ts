@@ -9,5 +9,6 @@ export interface GameResult {
   date: string;
   complete: boolean;
   failed?: boolean;
+  guideMode?: boolean;
   guesses: GameGuess[];
 }

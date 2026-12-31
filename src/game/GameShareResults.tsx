@@ -2,37 +2,40 @@ import { useState } from 'react';
 import { Alert, Button, Snackbar } from '@mui/material';
 import type { GameGuess, GameResult } from '../types/Game';
 import { MAX_GUESSES, getMatches } from '../helpers/gameHelper';
-import { Matches } from '../constants/enums/Matches';
+import { Matches, type Match } from '../constants/enums/Matches';
+
+const MATCHES_TO_EMOJIS: Record<Match, string> = {
+  [Matches.Full]: '🟩',
+  [Matches.Partial]: '🟨',
+  [Matches.None]: '⬛',
+};
 
 export function GameShareResults({
-  days,
+  today,
   answer,
   game,
+  guideMode = false,
 }: {
-  days: number;
+  today: number;
   answer: GameGuess;
   game: GameResult;
+  guideMode?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
   const results = [
-    `GSGWrdle #${days + 1}: ${game.failed ? 'X' : game.guesses.length}/${MAX_GUESSES}`,
+    `GSGWrdle #${today + 1}: ${game.failed ? 'X' : game.guesses.length}/${MAX_GUESSES} ${guideMode ? '[Guided]' : ''}`,
     '📝⚔️🔢🧑‍💼🏢',
   ];
   for (const guess of game.guesses) {
     const matches = getMatches(answer, guess);
     let guessDisplay = '';
-    for (const match of Object.values(matches)) {
-      switch (match) {
-        case Matches.Full:
-          guessDisplay += '🟩';
-          break;
-        case Matches.Partial:
-          guessDisplay += '🟨';
-          break;
-        case Matches.None:
-          guessDisplay += '⬛';
-          break;
+    for (const [type, match] of Object.entries(matches)) {
+      if (!guideMode || type !== 'chapter' || match === Matches.Full) {
+        guessDisplay += MATCHES_TO_EMOJIS[match];
+        continue;
       }
+
+      guessDisplay += guess.chapter > answer.chapter ? '🔽' : '🔼';
     }
     results.push(guessDisplay);
   }

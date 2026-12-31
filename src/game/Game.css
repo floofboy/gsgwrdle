@@ -1,5 +1,20 @@
+.game .MuiFormControlLabel-label {
+  font-family: Galmuri11, sans-serif;
+  font-weight: bold;
+  color: #6ebbe3;
+}
+
 .game {
   margin: 1rem 5rem;
+}
+
+.game .caption {
+  font-size: smaller;
+  opacity: 60%;
+  display: flex;
+  font-family: "Noto Sans";
+  margin-bottom: 0.5rem;
+  margin-top: -0.5rem;
 }
 
 .game img {
@@ -42,12 +57,11 @@
 }
 
 .game .info button {
-  width: 100%;
-  justify-content: left;
   padding: 1rem;
   background: rgb(94, 93, 164, 0.9);
   color: white;
   border-radius: 0px;
+  transition: opacity 0.5s ease-in-out;
 }
 
 .game .info button p {
@@ -60,14 +74,14 @@
   margin-left: auto;
 }
 
-.game .info .info-details {
+.game .info .details {
   overflow: hidden;
   transition: max-height 0.5s ease-in-out;
   background: rgb(94, 93, 164, 0.9);
   padding: 0 1rem;
 }
 
-.game .info .info-details p {
+.game .info .details p {
   margin: 1rem 0;
 }
 
@@ -92,26 +106,27 @@
   display: flex;
   margin: 0.5rem 0;
   border-radius: 0px;
-  flex-direction: column;
   color: #0e1b31;
+}
+
+.game .full,
+.game .partial,
+.game .none {
+  padding: 0.25em;
+  color: #0e1b31;
+  display: inline-flex;
 }
 
 .game .full {
   background: rgb(106, 173, 151);
-  padding: 0.25em;
-  color: #0e1b31;
 }
 
 .game .partial {
   background: rgb(253, 237, 157);
-  padding: 0.25em;
-  color: #0e1b31;
 }
 
 .game .none {
   background: rgb(173, 172, 192);
-  padding: 0.25em;
-  color: #0e1b31;
 }
 
 .game .guess .results > div {

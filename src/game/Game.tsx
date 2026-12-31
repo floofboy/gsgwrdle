@@ -21,15 +21,13 @@ import { TableFooter } from '@mui/material';
 import CharacterAffiliations from './CharacterAffiliations';
 import { useState } from 'react';
 import { Characters, type Character } from '../constants/enums/Characters';
-import { CHARACTER_AFFILIATIONS } from '../constants/character-affiliations';
-import { Matches, type Match } from '../constants/enums/Matches';
-import DownIcon from '@mui/icons-material/KeyboardArrowDown';
-import UpIcon from '@mui/icons-material/KeyboardArrowUp';
-import InfoIcon from '@mui/icons-material/Info';
 import { GameShareResults } from './GameShareResults';
-import { MAX_GUESSES } from '../helpers/gameHelper';
+import { MAX_GUESSES, getMatches } from '../helpers/gameHelper';
 import { DateTime } from 'luxon';
 import GameCountdown from './GameCountdown';
+import GameInfo from './GameInfo';
+import DownIcon from '@mui/icons-material/KeyboardArrowDown';
+import UpIcon from '@mui/icons-material/KeyboardArrowUp';
 
 const QUOTES = {
   kr: {
@@ -58,12 +56,45 @@ const formatQuote = (
   return `${QUOTES[key].open}${quote}${QUOTES[key].close}`;
 };
 
+const chapterNumberIsInvalid = (chapter: unknown) =>
+  !chapter ||
+  typeof chapter !== 'number' ||
+  isNaN(chapter) ||
+  chapter < 1 ||
+  chapter > LATEST_CHAPTER;
+
+const getCompletionMessage = (game: GameResult) => {
+  if (!game.complete) return '';
+  switch (game.guesses?.length) {
+    case 1:
+      return '☀️ This Darkness didn\'t stand a chance! Is this the second coming of the Destruction King Rookie?';
+    case 2:
+      return '🌤️ Just two tries? You really wanted to escape...';
+    case 3:
+      return '⛅ A manual-perfect escape. How long have you been working at this company?';
+    case 4:
+      return '🌦️ A solid showing that no one can berate.';
+    case 5:
+      return '🌧️ You made it through, but these words may haunt your mind...';
+    case 6:
+      if (game.failed) {
+        return `🌀 You couldn't get it in ${MAX_GUESSES} guesses... you'll wander this Darkness until tomorrow.`;
+      }
+      return '⛈️ As long as you survive, it\'s all okay... right?';
+  }
+};
+
 export default function Game() {
   const gameHookValue = useLocalStorageWithDefault<GameResult>(
     GAME_CONTEXT_KEY,
     getDefaultGameContext(),
   );
   const [game, setGame] = gameHookValue;
+  const handleGuideModeChange = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    setGame({ ...game, guideMode: event.target.checked });
+  };
 
   const calculateDateDifferences = (date?: string) => {
     const currentDate = DateTime.utc();
@@ -78,25 +109,15 @@ export default function Game() {
     const daysSinceBase = currentDate.diff(BASE_DATE, 'days').days;
     return Math.floor(daysSinceBase);
   };
-
   const today = calculateDateDifferences(game.date);
   const todaysDialogue = DIALOGUES[today % DIALOGUES.length];
   const todaysChapter = CHAPTERS[todaysDialogue.chapter];
-  const todaysAffiliations = new Set(
-    CHARACTER_AFFILIATIONS[todaysDialogue.character],
-  );
 
   const [errorsByField, setErrorsByField] = useState<Record<string, string>>(
     {},
   );
   const [chapter, setChapter] = useState<number | ''>();
-  const chapterNumberIsInvalid = (chapter: unknown) =>
-    !chapter ||
-    typeof chapter !== 'number' ||
-    isNaN(chapter) ||
-    chapter < 1 ||
-    chapter > LATEST_CHAPTER;
-
+  const [character, setCharacter] = useState<Character | ''>('');
   const handleChapterChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (!event.target.value) {
       setChapter('');
@@ -116,8 +137,6 @@ export default function Game() {
     setErrorsByField({ ...errorsByField, chapter: '' });
     setChapter(newChapter);
   };
-
-  const [character, setCharacter] = useState<Character | ''>('');
   const handleCharacterChange = (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
@@ -125,7 +144,6 @@ export default function Game() {
     setCharacter(newCharacter);
     setErrorsByField({ ...errorsByField, character: '' });
   };
-
   const handleEnter = () => {
     const errors: Record<string, string> = {};
     if (!Object.values(Characters).includes(character as Character)) {
@@ -169,64 +187,6 @@ export default function Game() {
     setGame(newGame);
   };
 
-  const getSimpleMatch = (todaysValue: unknown, guessValue: unknown): Match =>
-    todaysValue === guessValue ? Matches.Full : Matches.None;
-  const getAffiliationsMatch = (guessCharacter: Character): Match => {
-    if (guessCharacter === todaysDialogue.character) {
-      return Matches.Full;
-    }
-
-    const sharedAffiliations = CHARACTER_AFFILIATIONS[guessCharacter].filter(
-      (affiliation) => todaysAffiliations.has(affiliation),
-    );
-
-    if (sharedAffiliations.length <= 0) {
-      return Matches.None;
-    }
-
-    if (
-      sharedAffiliations.length !== todaysAffiliations.size ||
-      sharedAffiliations.length !==
-        CHARACTER_AFFILIATIONS[guessCharacter].length
-    ) {
-      return Matches.Partial;
-    }
-
-    return Matches.Full;
-  };
-
-  const [showInfo, setShowInfo] = useState(false);
-  const handleShowInfo = () => setShowInfo(!showInfo);
-
-  let completionMessage: string = '';
-  if (game.complete) {
-    switch (game.guesses?.length) {
-      case 1:
-        completionMessage =
-          '☀️ This Darkness didn\'t stand a chance! Is this the second coming of the Destruction King Rookie?';
-        break;
-      case 2:
-        completionMessage = '🌤️ Just two tries? You really wanted to escape...';
-        break;
-      case 3:
-        completionMessage =
-          '⛅ A manual-perfect escape. How long have you been working at this company?';
-        break;
-      case 4:
-        completionMessage = '🌦️ A solid showing that no one can berate.';
-        break;
-      case 5:
-        completionMessage =
-          '🌧️ You made it through, but these words may haunt your mind...';
-        break;
-      case 6:
-        completionMessage = game.failed
-          ? `🌀 You couldn't get it in ${MAX_GUESSES} guesses... you'll wander this Darkness until tomorrow.`
-          : '⛈️ As long as you survive, it\'s all okay... right?';
-        break;
-    }
-  }
-
   return (
     <Box className="game">
       <img
@@ -241,43 +201,11 @@ export default function Game() {
         <h3>{formatQuote(todaysDialogue, 'kr')}</h3>
       </Box>
 
-      <Box className="info">
-        <Button onClick={handleShowInfo} startIcon={<InfoIcon />}>
-          <p>
-            <span>How to play</span>
-            {showInfo ? <UpIcon /> : <DownIcon />}
-          </p>
-        </Button>
-        <Box
-          className="info-details"
-          sx={{
-            maxHeight: showInfo ? '750px' : '0rem',
-          }}
-        >
-          <p>
-            You have {MAX_GUESSES} guesses to identify who said this dialogue
-            line, and where it was said. After each guess, you'll receive clues
-            to lead you closer to escape:
-          </p>
-
-          <p>
-            <span className="full">Green boxes</span> indicate the answer is
-            identical to your guess.
-          </p>
-
-          <p>
-            <span className="partial">Yellow boxes</span> indicate the answer is
-            similar to your guess. For chapters, its part or arc may match. For
-            characters or affiliations, the character who said it may share some
-            affiliations with the character you guessed.
-          </p>
-
-          <p>
-            <span className="none">Gray boxes</span> indicate the answer has no
-            similarities to your guess.
-          </p>
-        </Box>
-      </Box>
+      <GameInfo
+        game={game}
+        guideMode={game.guideMode}
+        handleGuideModeChange={handleGuideModeChange}
+      />
 
       <TableContainer component={Paper}>
         <Table sx={{ tableLayout: 'fixed', width: '100%' }}>
@@ -288,58 +216,37 @@ export default function Game() {
             </TableRow>
           </TableHead>
           <TableBody>
-            {game.guesses.map(
-              ({ chapter: guessChapter, character: guessCharacter }) => {
-                const guessPart = CHAPTERS[guessChapter]?.part;
-                const guessArc = CHAPTERS[guessChapter]?.arc;
-                const matches = {
-                  part: getSimpleMatch(todaysChapter.part, guessPart),
-                  chapter: getSimpleMatch(todaysDialogue.chapter, guessChapter),
-                  arc: getSimpleMatch(todaysChapter.arc, guessArc),
-                  character: getSimpleMatch(
-                    todaysDialogue.character,
-                    guessCharacter,
-                  ),
-                  affiliations: getAffiliationsMatch(guessCharacter),
-                };
-
-                if (
-                  matches.chapter !== Matches.Full &&
-                  (matches.part === Matches.Full ||
-                    matches.arc === Matches.Full)
-                ) {
-                  matches.chapter = Matches.Partial;
-                }
-
-                if (
-                  matches.character !== Matches.Full &&
-                  matches.affiliations !== Matches.None
-                ) {
-                  matches.character = Matches.Partial;
-                }
-
-                return (
-                  <TableRow
-                    className="guess"
-                    key={`${guessCharacter}-${guessChapter}`}
-                  >
-                    <TableCell style={{ verticalAlign: 'top' }}>
-                      <p className={matches.part}>
-                        Part {guessPart ?? 'Not Found'}
-                      </p>
-                      <p className={matches.chapter}>Ch. {guessChapter}</p>
-                      <p className={matches.arc}>{guessArc ?? 'Not Found'}</p>
-                    </TableCell>
-                    <TableCell style={{ verticalAlign: 'top' }}>
-                      <p className={matches.character}>{guessCharacter}</p>
-                      <p className={matches.affiliations}>
-                        <CharacterAffiliations character={guessCharacter} />
-                      </p>
-                    </TableCell>
-                  </TableRow>
-                );
-              },
-            )}
+            {game.guesses.map((guess) => {
+              const matches = getMatches(todaysDialogue, guess);
+              return (
+                <TableRow
+                  className="guess"
+                  key={`${guess.character}-${guess.chapter}`}
+                >
+                  <TableCell style={{ verticalAlign: 'top' }}>
+                    <p className={matches.part}>
+                      Part {CHAPTERS[guess.chapter]?.part ?? 'Not Found'}
+                    </p>
+                    <p className={matches.chapter}>
+                      <span>Ch. {guess.chapter}</span>
+                      {guess.chapter > todaysDialogue.chapter &&
+                        game.guideMode && <DownIcon />}
+                      {guess.chapter < todaysDialogue.chapter &&
+                        game.guideMode && <UpIcon />}
+                    </p>
+                    <p className={matches.arc}>
+                      {CHAPTERS[guess.chapter]?.arc ?? 'Not Found'}
+                    </p>
+                  </TableCell>
+                  <TableCell style={{ verticalAlign: 'top' }}>
+                    <p className={matches.character}>{guess.character}</p>
+                    <p className={matches.affiliations}>
+                      <CharacterAffiliations character={guess.character} />
+                    </p>
+                  </TableCell>
+                </TableRow>
+              );
+            })}
             {!game.complete && game.guesses?.length !== MAX_GUESSES && (
               <GameGuessForm
                 chapter={chapter}
@@ -371,12 +278,13 @@ export default function Game() {
                 <TableRow className="guess">
                   <TableCell colSpan={2}>
                     <Box className="results">
-                      <Box>{completionMessage}</Box>
+                      <Box>{getCompletionMessage(game)}</Box>
                       <Box>
                         <GameShareResults
-                          days={today}
+                          today={today}
                           answer={todaysDialogue}
                           game={game}
+                          guideMode={game.guideMode}
                         />
                       </Box>
                     </Box>
