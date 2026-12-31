@@ -190,7 +190,7 @@ export default function Game() {
     if (
       sharedAffiliations.length !== todaysAffiliations.size ||
       sharedAffiliations.length !==
-      CHARACTER_AFFILIATIONS[guessCharacter].length
+        CHARACTER_AFFILIATIONS[guessCharacter].length
     ) {
       return Matches.Partial;
     }

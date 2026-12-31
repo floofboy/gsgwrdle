@@ -9,6 +9,38 @@ import CharacterAffiliations from './CharacterAffiliations';
 
 type EventHandler = (event: React.ChangeEvent<HTMLInputElement>) => void;
 
+const FIELD_STYLE_OVERRIDES = {
+  minWidth: 125,
+  width: '100%',
+  fontFamily: 'Galmuri14, sans-serif;',
+  '& .MuiSelect-select': {
+    fontFamily: 'Galmuri14, sans-serif;',
+  },
+  color: 'white',
+  '.MuiSvgIcon-root': {
+    color: 'white',
+  },
+  '& .MuiFormHelperText-root': {
+    fontFamily: 'Galmuri14, sans-serif;',
+    margin: 0,
+    fontSize: 'small !important;',
+  },
+  '& .MuiInputBase-input': {
+    fontFamily: 'Galmuri14, sans-serif;',
+    color: 'white',
+  },
+  '& .MuiFormHelperText-root:not(.Mui-error)': {
+    color: 'rgba(255, 255, 255, 0.7)',
+  },
+  '& .MuiInputLabel-root': {
+    fontFamily: 'Galmuri14, sans-serif;',
+    color: 'white',
+  },
+  '.MuiOutlinedInput-notchedOutline': {
+    borderColor: 'rgba(255, 255, 255, 0.7)',
+  },
+};
+
 export default function GameGuessForm({
   chapter,
   handleChapterChange,
@@ -28,22 +60,7 @@ export default function GameGuessForm({
         <Box>
           <TextField
             id="game-guess-chapter"
-            sx={{
-              minWidth: 125,
-              color: 'white',
-              '& .MuiInputBase-input': {
-                color: 'white',
-              },
-              '& .MuiFormHelperText-root:not(.Mui-error)': {
-                color: 'rgba(255, 255, 255, 0.7)',
-              },
-              '& .MuiInputLabel-root.Mui-focused': {
-                color: 'white',
-              },
-              '.MuiOutlinedInput-notchedOutline': {
-                borderColor: 'rgba(255, 255, 255, 0.7)',
-              },
-            }}
+            sx={FIELD_STYLE_OVERRIDES}
             type="number"
             label="Chapter"
             slotProps={{
@@ -67,25 +84,7 @@ export default function GameGuessForm({
           <TextField
             id="game-guess-character-select"
             select
-            sx={{
-              minWidth: 125,
-              color: 'white',
-              '.MuiSvgIcon-root': {
-                color: 'white',
-              },
-              '& .MuiInputBase-input': {
-                color: 'white',
-              },
-              '& .MuiFormHelperText-root:not(.Mui-error)': {
-                color: 'rgba(255, 255, 255, 0.7)',
-              },
-              '& .MuiInputLabel-root.Mui-focused': {
-                color: 'white',
-              },
-              '.MuiOutlinedInput-notchedOutline': {
-                borderColor: 'rgba(255, 255, 255, 0.7)',
-              },
-            }}
+            sx={FIELD_STYLE_OVERRIDES}
             slotProps={{
               inputLabel: { sx: { color: 'white' } },
               select: {
@@ -93,9 +92,10 @@ export default function GameGuessForm({
                   slotProps: {
                     paper: {
                       sx: {
-                        backgroundColor: '#272727',
+                        backgroundColor: '#12234a',
                         color: 'white',
                         '& .MuiMenuItem-root': {
+                          fontFamily: 'Galmuri14, sans-serif;',
                           '&:hover': {
                             backgroundColor: 'rgba(255, 255, 255, 0.12)',
                           },
