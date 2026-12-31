@@ -1,6 +1,6 @@
 import { Characters, type Character } from './enums/Characters';
 
-interface Dialogue {
+export interface Dialogue {
   kr: string | React.ReactElement;
   eng: string | React.ReactElement;
   chapter: number;

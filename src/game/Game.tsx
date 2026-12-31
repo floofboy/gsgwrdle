@@ -7,7 +7,7 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { DIALOGUES } from '../constants/dialogue';
+import { DIALOGUES, type Dialogue } from '../constants/dialogue';
 import { BASE_DATE, CHAPTERS, LATEST_CHAPTER } from '../constants/chapters';
 import './Game.css';
 import type { GameResult } from '../types/Game';
@@ -30,10 +30,22 @@ import { GameShareResults } from './GameShareResults';
 import { MAX_GUESSES } from '../helpers/gameHelper';
 
 const MILLISECONDS_PER_DAY = 1000 * 60 * 60 * 24;
+const QUOTES = {
+  kr: {
+    open: '“',
+    close: '”',
+  },
+  eng: {
+    open: '❝',
+    close: '❞',
+  },
+};
 
 const formatQuote = (
-  quote: string | React.ReactElement,
+  dialogue: Dialogue,
+  key: 'kr' | 'eng',
 ): string | React.ReactElement => {
+  const quote = dialogue[key];
   if (
     typeof quote !== 'string' ||
     quote.startsWith('[') ||
@@ -42,7 +54,7 @@ const formatQuote = (
     return quote;
   }
 
-  return `❝${quote}❞`;
+  return `${QUOTES[key].open}${quote}${QUOTES[key].close}`;
 };
 
 export default function Game() {
@@ -224,8 +236,8 @@ export default function Game() {
         <h4>
           Game #{days}: {new Date().toLocaleDateString('en-ca')}
         </h4>
-        <h2>{formatQuote(todaysDialogue.eng)}</h2>
-        <h3>{formatQuote(todaysDialogue.kr)}</h3>
+        <h2>{formatQuote(todaysDialogue, 'eng')}</h2>
+        <h3>{formatQuote(todaysDialogue, 'kr')}</h3>
       </Box>
 
       <Box className="info">
