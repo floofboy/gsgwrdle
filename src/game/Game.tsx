@@ -23,6 +23,9 @@ import { useState } from 'react';
 import { Characters, type Character } from '../constants/enums/Characters';
 import { CHARACTER_AFFILIATIONS } from '../constants/character-affiliations';
 import { Matches, type Match } from '../constants/enums/Matches';
+import DownIcon from '@mui/icons-material/KeyboardArrowDown';
+import UpIcon from '@mui/icons-material/KeyboardArrowUp';
+import InfoIcon from '@mui/icons-material/Info';
 
 const MILLISECONDS_PER_DAY = 1000 * 60 * 60 * 24;
 const MAX_GUESSES = 6;
@@ -138,23 +141,31 @@ export default function Game() {
   const getSimpleMatch = (todaysValue: unknown, guessValue: unknown): Match =>
     todaysValue === guessValue ? Matches.Full : Matches.None;
   const getAffiliationsMatch = (guessCharacter: Character): Match => {
-    if (guessCharacter === character) {
+    if (guessCharacter === todaysDialogue.character) {
       return Matches.Full;
     }
 
     const sharedAffiliations = CHARACTER_AFFILIATIONS[guessCharacter].filter(
       (affiliation) => todaysAffiliations.has(affiliation),
     );
+
     if (sharedAffiliations.length <= 0) {
       return Matches.None;
     }
 
-    if (sharedAffiliations.length !== todaysAffiliations.size) {
+    if (
+      sharedAffiliations.length !== todaysAffiliations.size ||
+      sharedAffiliations.length !==
+        CHARACTER_AFFILIATIONS[guessCharacter].length
+    ) {
       return Matches.Partial;
     }
 
     return Matches.Full;
   };
+
+  const [showInfo, setShowInfo] = useState(false);
+  const handleShowInfo = () => setShowInfo(!showInfo);
 
   let completionMessage: string = '';
   if (game.complete) {
@@ -193,6 +204,44 @@ export default function Game() {
         </h4>
         <h2>❝{todaysDialogue.eng}❞</h2>
         <h3>“{todaysDialogue.kr}”</h3>
+      </Box>
+
+      <Box className="info">
+        <Button onClick={handleShowInfo} startIcon={<InfoIcon />}>
+          <p>
+            <span>How to play</span>
+            {showInfo ? <UpIcon /> : <DownIcon />}
+          </p>
+        </Button>
+        <Box
+          className="info-details"
+          sx={{
+            maxHeight: showInfo ? '300px' : '0rem',
+          }}
+        >
+          <p>
+            You have {MAX_GUESSES} guesses to identify who said this dialogue
+            line, and where it was said. After each guess, you'll receive clues
+            to lead you closer to escape:
+          </p>
+
+          <p>
+            <span className="full">Green boxes</span> indicate the answer is
+            identical to your guess.
+          </p>
+
+          <p>
+            <span className="partial">Yellow boxes</span> indicate the answer is
+            similar to your guess. For chapters, its part or arc may match. For
+            characters or affiliations, the character who said it may share some
+            affiliations with the character you guessed.
+          </p>
+
+          <p>
+            <span className="none">Gray boxes</span> indicate the answer has no
+            similarities to your guess.
+          </p>
+        </Box>
       </Box>
 
       <TableContainer component={Paper}>

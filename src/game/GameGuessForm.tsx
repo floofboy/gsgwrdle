@@ -86,7 +86,32 @@ export default function GameGuessForm({
                 borderColor: 'rgba(255, 255, 255, 0.7)',
               },
             }}
-            slotProps={{ inputLabel: { sx: { color: 'white' } } }}
+            slotProps={{
+              inputLabel: { sx: { color: 'white' } },
+              select: {
+                MenuProps: {
+                  slotProps: {
+                    paper: {
+                      sx: {
+                        backgroundColor: '#272727',
+                        color: 'white',
+                        '& .MuiMenuItem-root': {
+                          '&:hover': {
+                            backgroundColor: 'rgba(255, 255, 255, 0.12)',
+                          },
+                          '&.Mui-selected': {
+                            backgroundColor: 'rgba(255, 255, 255, 0.24)',
+                            '&:hover': {
+                              backgroundColor: 'rgba(255, 255, 255, 0.32)',
+                            },
+                          },
+                        },
+                      },
+                    },
+                  },
+                },
+              },
+            }}
             label="Character"
             value={character}
             onChange={handleCharacterChange}
@@ -100,7 +125,11 @@ export default function GameGuessForm({
               </MenuItem>
             ))}
           </TextField>
-          {character && <CharacterAffiliations character={character} />}
+          {character && (
+            <p>
+              <CharacterAffiliations character={character} />
+            </p>
+          )}
         </Box>
       </TableCell>
     </TableRow>

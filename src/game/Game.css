@@ -13,12 +13,47 @@
   font-size: larger;
 }
 
-.game .quotes {
+.game .quotes,
+.game .info {
   text-align: center;
-  margin-bottom: 2rem;
+  margin: 1rem 0;
   background: #272727;
   padding: 1rem;
   border-radius: 0.5rem;
+}
+
+.game .info {
+  text-align: left;
+  background: unset;
+  padding: 0;
+}
+
+.game .info button {
+  width: 100%;
+  justify-content: left;
+  padding: 1rem;
+  background: rgb(94, 93, 164, 0.9);
+  color: white;
+}
+
+.game .info button p {
+  display: flex;
+  width: 100%;
+}
+
+.game .info button p svg {
+  margin-left: auto;
+}
+
+.game .info .info-details {
+  overflow: hidden;
+  transition: max-height 0.5s ease-in-out;
+  background: rgb(94, 93, 164, 0.9);
+  padding: 0 1rem;
+}
+
+.game .info .info-details p {
+  margin: 0.5rem 0;
 }
 
 .game .quotes h4 {
@@ -36,17 +71,18 @@
   margin: 0.5rem 0;
   border-radius: 0.5rem;
   font-weight: bold;
+  flex-direction: column;
 }
 
-.game .guess p.full {
+.game .full {
   background: rgb(125, 188, 125, 0.8);
 }
 
-.game .guess p.partial {
+.game .partial {
   background: rgba(212, 194, 113, 0.8);
 }
 
-.game .guess p.none {
+.game .none {
   background: rgb(147, 147, 147, 0.8);
 }
 
