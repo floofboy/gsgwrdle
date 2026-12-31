@@ -1,6 +1,6 @@
 # GSGWrdle
 
-**([Live Version](https://floofboy.github.io/gsgw-rdle/))**
+**([Live Version](https://floofboy.github.io/gsgwrdle/))**
 
 ## About
 

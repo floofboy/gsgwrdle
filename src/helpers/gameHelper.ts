@@ -62,8 +62,8 @@ export const getMatches = (
 
   const matches = {
     part: getSimpleMatch(answerChapter.part, guessChapter.part),
-    chapter: getSimpleMatch(answer.chapter, guess.chapter),
     arc: getSimpleMatch(answerChapter.arc, guessChapter.arc),
+    chapter: getSimpleMatch(answer.chapter, guess.chapter),
     character: getSimpleMatch(answer.character, guess.character),
     affiliations: getAffiliationsMatch(answer.character, guess.character),
   };
