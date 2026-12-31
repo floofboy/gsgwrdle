@@ -190,7 +190,7 @@ export default function Game() {
     if (
       sharedAffiliations.length !== todaysAffiliations.size ||
       sharedAffiliations.length !==
-        CHARACTER_AFFILIATIONS[guessCharacter].length
+      CHARACTER_AFFILIATIONS[guessCharacter].length
     ) {
       return Matches.Partial;
     }
@@ -233,7 +233,7 @@ export default function Game() {
   return (
     <Box className="game">
       <img
-        src="/kse.png"
+        src="./kse.png"
         alt="An image of KSE peeking out from behind the quotes"
       />
       <Box className="quotes">
