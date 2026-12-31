@@ -90,6 +90,20 @@
   background: rgb(94, 93, 164, 0.8);
 }
 
+.game .guess.failed .results {
+  display: flex;
+  gap: 1rem;
+}
+
+.game .guess.failed p:first-of-type {
+  width: 100%;
+  justify-content: center;
+}
+
+.game .guess.failed .results p:last-of-type {
+  margin-left: auto;
+}
+
 .game tfoot .MuiTableCell-root {
   border-bottom: none;
 }

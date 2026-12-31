@@ -26,9 +26,10 @@ import { Matches, type Match } from '../constants/enums/Matches';
 import DownIcon from '@mui/icons-material/KeyboardArrowDown';
 import UpIcon from '@mui/icons-material/KeyboardArrowUp';
 import InfoIcon from '@mui/icons-material/Info';
+import { GameShareResults } from './GameShareResults';
+import { MAX_GUESSES } from '../helpers/gameHelper';
 
 const MILLISECONDS_PER_DAY = 1000 * 60 * 60 * 24;
-const MAX_GUESSES = 6;
 
 export default function Game() {
   const gameHookValue = useLocalStorageWithDefault<GameResult>(
@@ -190,7 +191,7 @@ export default function Game() {
         break;
       case 6:
         completionMessage = game.failed
-          ? '🌀 You couldn\'t get it in {MAX_GUESSES} guesses... you\'ll wander this Darkness until tomorrow.'
+          ? `🌀 You couldn't get it in ${MAX_GUESSES} guesses... you'll wander this Darkness until tomorrow.`
           : '⛈️ As long as you survive, it\'s all okay... right?';
         break;
     }
@@ -317,7 +318,16 @@ export default function Game() {
             {game.complete && (
               <TableRow className="guess failed">
                 <TableCell colSpan={2}>
-                  <p>{completionMessage}</p>
+                  <span className="results">
+                    <p>{completionMessage}</p>
+                    <p>
+                      <GameShareResults
+                        days={days}
+                        answer={todaysDialogue}
+                        game={game}
+                      />
+                    </p>
+                  </span>
                 </TableCell>
               </TableRow>
             )}

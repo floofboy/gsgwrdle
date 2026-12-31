@@ -1,0 +1,73 @@
+import { useState } from 'react';
+import { Button, Snackbar } from '@mui/material';
+import type { GameGuess, GameResult } from '../types/Game';
+import { MAX_GUESSES, getMatches } from '../helpers/gameHelper';
+import { Matches } from '../constants/enums/Matches';
+
+export function GameShareResults({
+  days,
+  answer,
+  game,
+}: {
+  days: number;
+  answer: GameGuess;
+  game: GameResult;
+}) {
+  const [copied, setCopied] = useState(false);
+  const results = [
+    `GSGWrdle #${days}: ${game.failed ? 'X' : game.guesses.length}/${MAX_GUESSES}`,
+    '📝🔢⚔️🧑‍💼🏢',
+  ];
+  for (const guess of game.guesses) {
+    const matches = getMatches(answer, guess);
+    let guessDisplay = '';
+    for (const match of Object.values(matches)) {
+      switch (match) {
+        case Matches.Full:
+          guessDisplay += '🟩';
+          break;
+        case Matches.Partial:
+          guessDisplay += '🟨';
+          break;
+        case Matches.None:
+          guessDisplay += '⬛';
+          break;
+      }
+    }
+    results.push(guessDisplay);
+  }
+
+  const text = results.join('\n');
+  const handleShare = async () => {
+    if (navigator.share) {
+      try {
+        await navigator.share({ text });
+        return;
+      } catch {
+        // Fallback to copying to clipboard
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+    } catch {
+      window.prompt('Copy these results:', text);
+    }
+  };
+
+  return (
+    <>
+      <Button variant="outlined" onClick={handleShare}>
+        Share
+      </Button>
+
+      <Snackbar
+        open={copied}
+        autoHideDuration={2500}
+        onClose={() => setCopied(false)}
+        message="Results copied to clipboard"
+      />
+    </>
+  );
+}
