@@ -16,7 +16,7 @@ export default function GameGuessForm({
   handleCharacterChange,
   errorsByField,
 }: {
-  chapter?: number;
+  chapter?: number | '';
   handleChapterChange: EventHandler;
   character: Character | '';
   handleCharacterChange: EventHandler;

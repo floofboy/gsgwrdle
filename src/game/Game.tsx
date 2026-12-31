@@ -75,7 +75,7 @@ export default function Game() {
   const [errorsByField, setErrorsByField] = useState<Record<string, string>>(
     {},
   );
-  const [chapter, setChapter] = useState<number | undefined>();
+  const [chapter, setChapter] = useState<number | ''>();
   const chapterNumberIsInvalid = (chapter: unknown) =>
     !chapter ||
     typeof chapter !== 'number' ||
@@ -84,6 +84,12 @@ export default function Game() {
     chapter > LATEST_CHAPTER;
 
   const handleChapterChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (!event.target.value) {
+      setChapter('');
+      setErrorsByField({ ...errorsByField, chapter: '' });
+      return;
+    }
+
     const newChapter = parseInt(event.target.value, 10);
     if (chapterNumberIsInvalid(newChapter)) {
       setErrorsByField({
