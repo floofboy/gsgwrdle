@@ -1,9 +1,309 @@
-import { Box } from '@mui/material';
+import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import Table from '@mui/material/Table';
+import TableBody from '@mui/material/TableBody';
+import TableCell from '@mui/material/TableCell';
+import TableContainer from '@mui/material/TableContainer';
+import TableHead from '@mui/material/TableHead';
+import TableRow from '@mui/material/TableRow';
+import Paper from '@mui/material/Paper';
+import { BASE_DATE, DIALOGUES } from '../constants/dialogue';
+import { CHAPTERS, LATEST_CHAPTER } from '../constants/chapters';
+import './Game.css';
+import type { GameResult } from '../types/Game';
+import { useLocalStorageWithDefault } from '../helpers/storageHelper';
+import {
+  GAME_CONTEXT_KEY,
+  getDefaultGameContext,
+} from './contexts/GameContext';
+import GameGuessForm from './GameGuessForm';
+import { TableFooter } from '@mui/material';
+import CharacterAffiliations from './CharacterAffiliations';
+import { useState } from 'react';
+import { Characters, type Character } from '../constants/enums/Characters';
+import { CHARACTER_AFFILIATIONS } from '../constants/character-affiliations';
+import { Matches, type Match } from '../constants/enums/Matches';
+
+const MILLISECONDS_PER_DAY = 1000 * 60 * 60 * 24;
+const MAX_GUESSES = 6;
 
 export default function Game() {
+  const gameHookValue = useLocalStorageWithDefault<GameResult>(
+    GAME_CONTEXT_KEY,
+    getDefaultGameContext(),
+  );
+  const [game, setGame] = gameHookValue;
+
+  const daysSinceBase = (date: Date = new Date()) => {
+    const currentDate = new Date();
+    let normalizedDate = new Date(date);
+    if (
+      normalizedDate.getFullYear() !== currentDate.getFullYear() ||
+      normalizedDate.getMonth() !== currentDate.getMonth() ||
+      normalizedDate.getDate() !== currentDate.getDate()
+    ) {
+      normalizedDate = currentDate;
+      setGame({
+        date: currentDate.toISOString(),
+        complete: false,
+        guesses: [],
+      });
+    }
+
+    normalizedDate.setHours(
+      BASE_DATE.getHours(),
+      BASE_DATE.getMinutes(),
+      BASE_DATE.getSeconds(),
+      BASE_DATE.getMilliseconds(),
+    );
+
+    return Math.floor(
+      (normalizedDate.getTime() - BASE_DATE.getTime()) / MILLISECONDS_PER_DAY,
+    );
+  };
+  const days = daysSinceBase(new Date(game.date));
+  const todaysDialogue = DIALOGUES[days % DIALOGUES.length];
+  const todaysChapter = CHAPTERS[todaysDialogue.chapter];
+  const todaysAffiliations = new Set(
+    CHARACTER_AFFILIATIONS[todaysDialogue.character],
+  );
+
+  const [errorsByField, setErrorsByField] = useState<Record<string, string>>(
+    {},
+  );
+  const [chapter, setChapter] = useState<number | undefined>();
+  const chapterNumberIsInvalid = (chapter: unknown) =>
+    !chapter ||
+    typeof chapter !== 'number' ||
+    isNaN(chapter) ||
+    chapter < 1 ||
+    chapter > LATEST_CHAPTER;
+
+  const handleChapterChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const newChapter = parseInt(event.target.value, 10);
+    if (chapterNumberIsInvalid(newChapter)) {
+      setErrorsByField({
+        ...errorsByField,
+        chapter: `Chapter must be in between 1-${LATEST_CHAPTER}`,
+      });
+      return;
+    }
+
+    setErrorsByField({ ...errorsByField, chapter: '' });
+    setChapter(newChapter);
+  };
+
+  const [character, setCharacter] = useState<Character | ''>('');
+  const handleCharacterChange = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    const newCharacter = event.target.value as Character;
+    setCharacter(newCharacter);
+  };
+
+  const handleEnter = () => {
+    const errors: Record<string, string> = {};
+    if (!Object.values(Characters).includes(character as Character)) {
+      errors.character = 'Invalid character';
+    }
+
+    if (chapterNumberIsInvalid(chapter)) {
+      errors.chapter = `Chapter must be in between 1-${LATEST_CHAPTER}`;
+    }
+
+    if (Object.values(errors).length) {
+      setErrorsByField(errors);
+      return;
+    }
+
+    const newGame = {
+      ...game,
+      guesses: [
+        ...game.guesses,
+        { chapter: chapter as number, character: character as Character },
+      ],
+    };
+
+    const guessed =
+      chapter === todaysDialogue.chapter &&
+      character === todaysDialogue.character;
+    const maxGuessesReached = newGame.guesses.length === MAX_GUESSES;
+    newGame.complete = guessed || maxGuessesReached;
+    newGame.failed = maxGuessesReached && !guessed;
+
+    setErrorsByField({});
+    setGame(newGame);
+  };
+
+  const getSimpleMatch = (todaysValue: unknown, guessValue: unknown): Match =>
+    todaysValue === guessValue ? Matches.Full : Matches.None;
+  const getAffiliationsMatch = (guessCharacter: Character): Match => {
+    if (guessCharacter === character) {
+      return Matches.Full;
+    }
+
+    const sharedAffiliations = CHARACTER_AFFILIATIONS[guessCharacter].filter(
+      (affiliation) => todaysAffiliations.has(affiliation),
+    );
+    if (sharedAffiliations.length <= 0) {
+      return Matches.None;
+    }
+
+    if (sharedAffiliations.length !== todaysAffiliations.size) {
+      return Matches.Partial;
+    }
+
+    return Matches.Full;
+  };
+
+  let completionMessage: string = '';
+  if (game.complete) {
+    switch (game.guesses?.length) {
+      case 1:
+        completionMessage =
+          '☀️ This Darkness didn\'t stand a chance! Is this the second coming of the Destruction King Rookie?';
+        break;
+      case 2:
+        completionMessage = '🌤️ Just two tries? You really wanted to escape...';
+        break;
+      case 3:
+        completionMessage =
+          '⛅ A manual-perfect escape. How long have you been working at this company?';
+        break;
+      case 4:
+        completionMessage = '🌦️ A solid showing that no one can berate.';
+        break;
+      case 5:
+        completionMessage =
+          '🌧️ You made it through, but these words may haunt your mind...';
+        break;
+      case 6:
+        completionMessage = game.failed
+          ? '🌀 You couldn\'t get it in {MAX_GUESSES} guesses... you\'ll wander this Darkness until tomorrow.'
+          : '⛈️ As long as you survive, it\'s all okay... right?';
+        break;
+    }
+  }
+
   return (
     <Box className="game">
-      Game
+      <Box className="quotes">
+        <h4>
+          Game #{days}: {new Date().toLocaleDateString('en-ca')}
+        </h4>
+        <h2>❝{todaysDialogue.eng}❞</h2>
+        <h3>“{todaysDialogue.kr}”</h3>
+      </Box>
+
+      <TableContainer component={Paper}>
+        <Table sx={{ tableLayout: 'fixed', width: '100%' }}>
+          <TableHead>
+            <TableRow>
+              <TableCell sx={{ width: '50%' }}>Chapter</TableCell>
+              <TableCell sx={{ width: '50%' }}>Character</TableCell>
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {game.guesses.map(
+              ({ chapter: guessChapter, character: guessCharacter }) => {
+                const guessPart = CHAPTERS[guessChapter]?.part;
+                const guessArc = CHAPTERS[guessChapter]?.arc;
+                const matches = {
+                  part: getSimpleMatch(todaysChapter.part, guessPart),
+                  chapter: getSimpleMatch(todaysDialogue.chapter, guessChapter),
+                  arc: getSimpleMatch(todaysChapter.arc, guessArc),
+                  character: getSimpleMatch(
+                    todaysDialogue.character,
+                    guessCharacter,
+                  ),
+                  affiliations: getAffiliationsMatch(guessCharacter),
+                };
+
+                if (
+                  matches.chapter !== Matches.Full &&
+                  (matches.part === Matches.Full ||
+                    matches.arc === Matches.Full)
+                ) {
+                  matches.chapter = Matches.Partial;
+                }
+
+                if (
+                  matches.character !== Matches.Full &&
+                  matches.affiliations !== Matches.None
+                ) {
+                  matches.character = Matches.Partial;
+                }
+
+                return (
+                  <TableRow
+                    className="guess"
+                    key={`${guessCharacter}-${guessChapter}`}
+                  >
+                    <TableCell style={{ verticalAlign: 'top' }}>
+                      <p className={matches.part}>
+                        Part {guessPart ?? 'Not Found'}
+                      </p>
+                      <p className={matches.chapter}>Ch. {guessChapter}</p>
+                      <p className={matches.arc}>{guessArc ?? 'Not Found'}</p>
+                    </TableCell>
+                    <TableCell style={{ verticalAlign: 'top' }}>
+                      <p className={matches.character}>{guessCharacter}</p>
+                      <p className={matches.affiliations}>
+                        <CharacterAffiliations character={guessCharacter} />
+                      </p>
+                    </TableCell>
+                  </TableRow>
+                );
+              },
+            )}
+            {!game.complete && game.guesses?.length !== MAX_GUESSES && (
+              <GameGuessForm
+                chapter={chapter}
+                handleChapterChange={handleChapterChange}
+                character={character}
+                handleCharacterChange={handleCharacterChange}
+                errorsByField={errorsByField}
+              />
+            )}
+            {game.complete && (
+              <TableRow className="guess failed">
+                <TableCell colSpan={2}>
+                  <p>{completionMessage}</p>
+                </TableCell>
+              </TableRow>
+            )}
+            {game.failed && (
+              <TableRow className="guess failed">
+                <TableCell style={{ verticalAlign: 'top' }}>
+                  <p>Part {todaysChapter.part}</p>
+                  <p>Ch. {todaysDialogue.chapter}</p>
+                  <p>{todaysChapter.arc}</p>
+                </TableCell>
+                <TableCell style={{ verticalAlign: 'top' }}>
+                  <p>{todaysDialogue.character}</p>
+                  <p>
+                    <CharacterAffiliations
+                      character={todaysDialogue.character}
+                    />
+                  </p>
+                </TableCell>
+              </TableRow>
+            )}
+          </TableBody>
+          <TableFooter>
+            <TableRow>
+              <TableCell colSpan={2} align="right">
+                <Button
+                  onClick={handleEnter}
+                  disabled={game.failed || game.complete}
+                >
+                  Enter
+                </Button>
+              </TableCell>
+            </TableRow>
+          </TableFooter>
+        </Table>
+      </TableContainer>
     </Box>
-  )
+  );
 }

@@ -10,12 +10,14 @@ A fan-made GSGW dialogue-guessing game. Track down who, where, and when a piece 
 
 1. Install Node. This website was built with [Node 24](https://nodejs.org/en/download), though it'll likely work with other versions of Node as well.
 2. Clone and start the website:
+
 ```bash
 git clone https://github.com/floofboy/gsgwrdle.git
 cd gsgwrdle
 npm install
 npm start
 ```
+
 3. Go to [localhost:13666](http://localhost:13666).
 
 ## Licensing

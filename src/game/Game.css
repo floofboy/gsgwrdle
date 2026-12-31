@@ -1,0 +1,80 @@
+.game {
+  margin: 1rem 5rem;
+}
+
+.game .MuiPaper-root {
+  background-color: #272727d4;
+  border-radius: 0.5rem;
+}
+
+.game .MuiTableCell-head {
+  color: white;
+  text-align: center;
+  font-size: larger;
+}
+
+.game .quotes {
+  text-align: center;
+  margin-bottom: 2rem;
+  background: #272727;
+  padding: 1rem;
+  border-radius: 0.5rem;
+}
+
+.game .quotes h4 {
+  opacity: 50%;
+}
+
+.game .quotes h3 {
+  opacity: 70%;
+}
+
+.game .guess p {
+  font-size: large;
+  padding: 1rem;
+  display: flex;
+  margin: 0.5rem 0;
+  border-radius: 0.5rem;
+  font-weight: bold;
+}
+
+.game .guess p.full {
+  background: rgb(125, 188, 125, 0.8);
+}
+
+.game .guess p.partial {
+  background: rgba(212, 194, 113, 0.8);
+}
+
+.game .guess p.none {
+  background: rgb(147, 147, 147, 0.8);
+}
+
+.game .guess.failed p {
+  background: rgb(94, 93, 164, 0.8);
+}
+
+.game tfoot .MuiTableCell-root {
+  border-bottom: none;
+}
+
+.game .form p {
+  margin-top: 1rem;
+}
+
+.game .form p,
+.game .form ul li {
+  font-size: larger;
+}
+
+@media only screen and (max-width: 1000px) {
+  .game {
+    margin: 1rem 2em;
+  }
+}
+
+@media only screen and (max-width: 600px) {
+  .game {
+    margin: 1rem 0.5rem;
+  }
+}

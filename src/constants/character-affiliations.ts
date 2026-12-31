@@ -1,0 +1,45 @@
+import { Affilations, type Affiliation } from './enums/Affiliations';
+import { Characters, type Character } from './enums/Characters';
+
+export const CHARACTER_AFFILIATIONS: Record<Character, Affiliation[]> = {
+  [Characters.Choi]: [Affilations.Bureau],
+  [Characters.Haegeum]: [Affilations.Bureau],
+  [Characters.BSH]: [Affilations.Daydream],
+  [Characters.BSJ]: [Affilations.Daydream],
+  [Characters.Braun]: [Affilations.Darkness],
+  [Characters.Cheong]: [Affilations.Daydream],
+  [Characters.EHJ]: [Affilations.Daydream],
+  [Characters.GYE]: [Affilations.Daydream, Affilations.Bureau],
+  [Characters.HYW]: [
+    Affilations.Daydream,
+    Affilations.Bureau,
+    Affilations.Darkness,
+  ],
+  [Characters.J3]: [Affilations.Daydream],
+  [Characters.JH]: [
+    Affilations.Daydream,
+    Affilations.Bureau,
+    Affilations.Church,
+    Affilations.Darkness,
+  ],
+  [Characters.JNS]: [Affilations.Daydream],
+  [Characters.KYH]: [Affilations.Daydream],
+  [Characters.KSE]: [
+    Affilations.Daydream,
+    Affilations.Bureau,
+    Affilations.Darkness,
+  ],
+  [Characters.KJK]: [Affilations.Daydream],
+  [Characters.LG]: [Affilations.Bureau],
+  [Characters.LH]: [Affilations.Church, Affilations.Darkness],
+  [Characters.LJH]: [Affilations.Darkness, Affilations.Daydream],
+  [Characters.LSH]: [Affilations.Daydream],
+  [Characters.LYW]: [Affilations.Daydream],
+  [Characters.LodgeKeeper]: [Affilations.Darkness],
+  [Characters.MagicBunny]: [Affilations.Darkness],
+  [Characters.PHR]: [Affilations.Bureau],
+  [Characters.PJC]: [Affilations.Daydream],
+  [Characters.PMS]: [Affilations.Daydream],
+  [Characters.RJK]: [Affilations.Bureau],
+  [Characters.YJH]: [Affilations.Daydream],
+};

@@ -20,7 +20,10 @@ export default function App() {
         >
           Source code
         </a>{' '}
-        made available under the MIT License. All included dialogue belongs to their respective owners, and are not included under the MIT license of the project code. Dialogue is used under fair use provisions. No part of this project is for profit.
+        made available under the MIT License. All included dialogue belongs to
+        their respective owners, and are not included under the MIT license of
+        the project code. Dialogue is used under fair use provisions. No part of
+        this project is for profit.
       </footer>
     </ThemeProvider>
   );
