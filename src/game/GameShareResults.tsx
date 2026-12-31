@@ -39,7 +39,10 @@ export function GameShareResults({
 
   const text = results.join('\n');
   const handleShare = async () => {
-    if (navigator.share) {
+    const usesTouchScreen = window.matchMedia('(pointer: coarse)').matches;
+    const hasSmallScreen = window.innerWidth <= 800;
+
+    if (navigator.share && usesTouchScreen && hasSmallScreen) {
       try {
         await navigator.share({ text });
         return;
