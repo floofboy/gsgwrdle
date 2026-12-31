@@ -549,6 +549,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.LYW,
   },
   {
+    kr: '번쩍번쩍번쩍번쩍… 안녕하십니까이밤의즐거움매일만나는새로운얼굴그리고친근한당신의사회자!안녕하십니까여긴심야토크… 우헤에에엑',
+    eng: 'Flash, flash, flash, flash… HelloThejoyofthisnightanewfaceeverydayandyourfamiliarhostGoodeveningthisisTheLateNightTalk— BLAAAAARGH',
+    chapter: 121,
+    character: Characters.BSH,
+  },
+  {
     kr: '집으로는 돌아갈 수 없어.',
     eng: 'You can\'t go home.',
     chapter: 353,

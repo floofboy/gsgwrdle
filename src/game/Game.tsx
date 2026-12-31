@@ -36,8 +36,8 @@ const QUOTES = {
     close: '”',
   },
   eng: {
-    open: '❝',
-    close: '❞',
+    open: '“',
+    close: '”',
   },
 };
 
@@ -232,6 +232,10 @@ export default function Game() {
 
   return (
     <Box className="game">
+      <img
+        src="/kse.png"
+        alt="An image of KSE peeking out from behind the quotes"
+      />
       <Box className="quotes">
         <h4>
           Game #{days}: {new Date().toLocaleDateString('en-ca')}
@@ -250,7 +254,7 @@ export default function Game() {
         <Box
           className="info-details"
           sx={{
-            maxHeight: showInfo ? '300px' : '0rem',
+            maxHeight: showInfo ? '750px' : '0rem',
           }}
         >
           <p>
@@ -349,9 +353,9 @@ export default function Game() {
               />
             )}
             {game.complete && (
-              <TableRow className="guess failed">
+              <TableRow className="guess">
                 <TableCell colSpan={2}>
-                  <span className="results">
+                  <span className="results failed">
                     <p>{completionMessage}</p>
                     <p>
                       <GameShareResults
@@ -382,18 +386,20 @@ export default function Game() {
               </TableRow>
             )}
           </TableBody>
-          <TableFooter>
-            <TableRow>
-              <TableCell colSpan={2} align="right">
-                <Button
-                  onClick={handleEnter}
-                  disabled={game.failed || game.complete}
-                >
-                  Enter
-                </Button>
-              </TableCell>
-            </TableRow>
-          </TableFooter>
+          {!game.failed && !game.complete && (
+            <TableFooter>
+              <TableRow>
+                <TableCell colSpan={2} align="right">
+                  <Button
+                    onClick={handleEnter}
+                    disabled={game.failed || game.complete}
+                  >
+                    Enter
+                  </Button>
+                </TableCell>
+              </TableRow>
+            </TableFooter>
+          )}
         </Table>
       </TableContainer>
     </Box>

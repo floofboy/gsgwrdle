@@ -2,9 +2,17 @@
   margin: 1rem 5rem;
 }
 
+.game img {
+  height: 100px;
+  position: absolute;
+  z-index: -1;
+  top: 75px;
+  margin-left: 1rem;
+}
+
 .game .MuiPaper-root {
-  background-color: #272727d4;
-  border-radius: 0.5rem;
+  background-color: #0e1b31;
+  border-radius: 0px;
 }
 
 .game .MuiSnackbar-root .MuiPaper-root {
@@ -15,15 +23,16 @@
   color: white;
   text-align: center;
   font-size: larger;
+  font-family: Galmuri14, sans-serif;
 }
 
 .game .quotes,
 .game .info {
   text-align: center;
   margin: 1rem 0;
-  background: #272727;
+  background: #12234a;
   padding: 1rem;
-  border-radius: 0.5rem;
+  font-family: Galmuri14, sans-serif;
 }
 
 .game .info {
@@ -38,11 +47,13 @@
   padding: 1rem;
   background: rgb(94, 93, 164, 0.9);
   color: white;
+  border-radius: 0px;
 }
 
 .game .info button p {
   display: flex;
   width: 100%;
+  font-family: Galmuri14, sans-serif;
 }
 
 .game .info button p svg {
@@ -57,7 +68,7 @@
 }
 
 .game .info .info-details p {
-  margin: 0.5rem 0;
+  margin: 1rem 0;
 }
 
 .game .quotes h4 {
@@ -73,40 +84,71 @@
   padding: 1rem;
   display: flex;
   margin: 0.5rem 0;
-  border-radius: 0.5rem;
-  font-weight: bold;
+  border-radius: 0px;
   flex-direction: column;
+  color: #0e1b31;
 }
 
 .game .full {
-  background: rgb(125, 188, 125, 0.8);
+  background: rgb(106, 173, 151);
+  padding: 0.25em;
+  color: #0e1b31;
 }
 
 .game .partial {
-  background: rgba(212, 194, 113, 0.8);
+  background: rgb(253, 237, 157);
+  padding: 0.25em;
+  color: #0e1b31;
 }
 
 .game .none {
-  background: rgb(147, 147, 147, 0.8);
+  background: rgb(173, 172, 192);
+  padding: 0.25em;
+  color: #0e1b31;
+}
+
+.game .guess .results p {
+  background: rgb(94, 93, 164, 0.8);
+  color: white;
 }
 
 .game .guess.failed p {
-  background: rgb(94, 93, 164, 0.8);
+  background: #4e7899;
+  color: white;
 }
 
-.game .guess.failed .results {
+.game .guess .results {
   display: flex;
   gap: 1rem;
 }
 
-.game .guess.failed p:first-of-type {
+.game .guess .results button,
+.game tfoot button {
+  font-family: Galmuri14, sans-serif;
+  border: none;
+  border-radius: 0px;
   width: 100%;
-  justify-content: center;
+  height: 100%;
+  color: white;
+  font-size: larger;
+  background-color: #4e7899;
 }
 
-.game .guess.failed .results p:last-of-type {
+.game .guess .results p:first-of-type {
+  width: 100%;
+  justify-content: center;
+  font-weight: lighter;
+}
+
+.game .guess .results p:last-of-type {
   margin-left: auto;
   justify-content: center;
+  padding: 0;
+}
+
+.game .MuiTableCell-root {
+  border-color: rgb(94, 93, 164);
+  font-family: Galmuri14, sans-serif;
 }
 
 .game tfoot .MuiTableCell-root {
