@@ -1,0 +1,48 @@
+.game .info {
+  text-align: left;
+  background: unset;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.game .info button {
+  padding: 1rem;
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-text-primary);
+  border-radius: 0px;
+  transition: opacity 0.5s ease-in-out;
+}
+
+.game .info button p {
+  display: flex;
+  width: 100%;
+}
+
+.game .info button p svg {
+  margin-left: auto;
+}
+
+.game .info .details {
+  overflow: hidden;
+  transition: max-height 0.5s ease-in-out;
+  background: var(--mui-palette-primary-main);
+  padding: 0 1rem;
+}
+
+.game .info .details p {
+  margin: 1rem 0;
+}
+
+.game .info .MuiFormControlLabel-label {
+  font-weight: bold;
+  color: var(--mui-palette-secondary-light);
+}
+
+.game .info .caption {
+  font-size: smaller;
+  opacity: 60%;
+  display: flex;
+  font-family: "Noto Sans", sans-serif;
+  margin-bottom: 0.5rem;
+  margin-top: -0.5rem;
+}

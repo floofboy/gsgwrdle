@@ -17,7 +17,7 @@ import {
   getDefaultGameContext,
 } from './contexts/GameContext';
 import GameGuessForm from './GameGuessForm';
-import { TableFooter } from '@mui/material';
+import { Alert, Link, TableFooter } from '@mui/material';
 import CharacterAffiliations from './CharacterAffiliations';
 import { useState } from 'react';
 import { Characters, type Character } from '../constants/enums/Characters';
@@ -318,6 +318,16 @@ export default function Game() {
           )}
         </Table>
       </TableContainer>
+      <Alert variant="filled" severity="info" icon={false}>
+        <img src="./kse.png" />
+        <span>
+          Have a favourite piece of dialogue you want to see? Add it to the{' '}
+          <Link href="https://drive.proton.me/urls/30AMAWENQW#suigbBVICb2u">
+            spreadsheet here
+          </Link>
+          !
+        </span>
+      </Alert>
     </Box>
   );
 }

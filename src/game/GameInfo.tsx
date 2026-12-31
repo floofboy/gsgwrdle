@@ -6,6 +6,7 @@ import SettingsIcon from '@mui/icons-material/Settings';
 import { MAX_GUESSES } from '../helpers/gameHelper';
 import React, { useState } from 'react';
 import type { GameResult } from '../types/Game';
+import './GameInfo.css';
 
 export default function GameInfo({
   game,
@@ -100,6 +101,12 @@ export default function GameInfo({
                 checked={guideMode}
                 onChange={handleGuideModeChange}
                 disabled={!!game.guesses?.length}
+                sx={{
+                  color: '#6ebbe3',
+                  '&.Mui-checked': {
+                    color: '#6ebbe3',
+                  },
+                }}
               />
             }
             label="Guide Mode"

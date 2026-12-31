@@ -1,23 +1,8 @@
-.game .MuiFormControlLabel-label {
-  font-family: Galmuri11, sans-serif;
-  font-weight: bold;
-  color: #6ebbe3;
-}
-
 .game {
   margin: 1rem 5rem;
 }
 
-.game .caption {
-  font-size: smaller;
-  opacity: 60%;
-  display: flex;
-  font-family: "Noto Sans";
-  margin-bottom: 0.5rem;
-  margin-top: -0.5rem;
-}
-
-.game img {
+.game > img {
   height: 100px;
   position: absolute;
   z-index: -1;
@@ -25,68 +10,25 @@
   margin-left: 1rem;
 }
 
-.game .MuiPaper-root {
-  background-color: #0e1b31;
+.game table {
+  background-color: var(--mui-palette-background-paper);
   border-radius: 0px;
-}
-
-.game .MuiSnackbar-root .MuiPaper-root {
-  background-color: rgb(106, 173, 151, 0.8);
 }
 
 .game .MuiTableCell-head {
-  color: white;
   text-align: center;
   font-size: larger;
-  font-family: Galmuri11, sans-serif;
 }
 
-.game .quotes,
-.game .info {
+.game .quotes {
   text-align: center;
   margin: 1rem 0;
-  background: #12234a;
+  background: var(--mui-palette-background-default);
   padding: 1rem;
-  font-family: Galmuri11, sans-serif;
-}
-
-.game .info {
-  text-align: left;
-  background: unset;
-  padding: 0;
-}
-
-.game .info button {
-  padding: 1rem;
-  background: rgb(94, 93, 164, 0.9);
-  color: white;
-  border-radius: 0px;
-  transition: opacity 0.5s ease-in-out;
-}
-
-.game .info button p {
-  display: flex;
-  width: 100%;
-  font-family: Galmuri11, sans-serif;
-}
-
-.game .info button p svg {
-  margin-left: auto;
-}
-
-.game .info .details {
-  overflow: hidden;
-  transition: max-height 0.5s ease-in-out;
-  background: rgb(94, 93, 164, 0.9);
-  padding: 0 1rem;
-}
-
-.game .info .details p {
-  margin: 1rem 0;
 }
 
 .game .quotes h4 {
-  color: #fdefa8;
+  color: var(--mui-palette-warning-main);
   opacity: 80%;
 }
 
@@ -106,23 +48,23 @@
   display: flex;
   margin: 0.5rem 0;
   border-radius: 0px;
-  color: #0e1b31;
+  color: var(--mui-palette-background-paper);
 }
 
 .game .full,
 .game .partial,
 .game .none {
   padding: 0.25em;
-  color: #0e1b31;
+  color: var(--mui-palette-background-paper);
   display: inline-flex;
 }
 
 .game .full {
-  background: rgb(106, 173, 151);
+  background: var(--mui-palette-success-main);
 }
 
 .game .partial {
-  background: rgb(253, 237, 157);
+  background: var(--mui-palette-warning-main);
 }
 
 .game .none {
@@ -130,13 +72,13 @@
 }
 
 .game .guess .results > div {
-  background: rgb(94, 93, 164, 0.8);
-  color: white;
+  background: var(--mui-palette-primary-main);
+  color: var(--mui-palette-text-primary);
 }
 
 .game .guess.failed p {
-  background: #4e7899;
-  color: white;
+  background: var(--mui-palette-secondary-main);
+  color: var(--mui-palette-text-primary);
 }
 
 .game .guess .results {
@@ -146,14 +88,13 @@
 
 .game .guess .results button,
 .game tfoot button {
-  font-family: Galmuri11, sans-serif;
   border: none;
   border-radius: 0px;
   width: 100%;
   height: 100%;
-  color: white;
+  color: var(--mui-palette-text-primary);
   font-size: larger;
-  background-color: #4e7899;
+  background: var(--mui-palette-secondary-main);
 }
 
 .game .guess .results > div:first-of-type {
@@ -169,8 +110,7 @@
 }
 
 .game .MuiTableCell-root {
-  border-color: rgb(94, 93, 164);
-  font-family: Galmuri11, sans-serif;
+  border-color: var(--mui-palette-primary-main);
 }
 
 .game tfoot .MuiTableCell-root {
@@ -184,6 +124,30 @@
 .game .form p,
 .game .form ul li {
   font-size: larger;
+}
+
+.game > .MuiAlert-filled {
+  padding: 0;
+  height: 100px;
+  margin-top: 2rem;
+}
+
+.game > .MuiAlert-filled img {
+  margin: 1rem;
+  transform: rotate(20deg);
+  margin-top: 40px;
+  margin-left: -10px;
+  height: 150px;
+}
+
+.game > .MuiAlert-filled .MuiAlert-message {
+  display: flex;
+  font-weight: bold;
+  font-size: larger;
+  overflow: hidden;
+  padding: 1rem;
+  align-items: center;
+  gap: 1rem;
 }
 
 @media only screen and (max-width: 1000px) {
