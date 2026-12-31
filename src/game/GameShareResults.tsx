@@ -37,14 +37,17 @@ export function GameShareResults({
     results.push(guessDisplay);
   }
 
-  const text = results.join('\n');
+  let text = results.join('\n');
   const handleShare = async () => {
     const usesTouchScreen = window.matchMedia('(pointer: coarse)').matches;
     const hasSmallScreen = window.innerWidth <= 800;
 
     if (navigator.share && usesTouchScreen && hasSmallScreen) {
       try {
-        await navigator.share({ text });
+        await navigator.share({
+          text,
+          url: 'https://floofboy.github.io/gsgwrdle/',
+        });
         return;
       } catch {
         // Fallback to copying to clipboard
@@ -52,6 +55,7 @@ export function GameShareResults({
     }
 
     try {
+      text += '\nhttps://floofboy.github.io/gsgwrdle/';
       await navigator.clipboard.writeText(text);
       setCopied(true);
     } catch {
