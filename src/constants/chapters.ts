@@ -4,6 +4,7 @@ import { Parts, type Part } from './enums/Parts';
 import { PART_CHAPTERS } from './part-chapters';
 
 export const LATEST_CHAPTER = 407;
+export const BASE_DATE = new Date('2026-12-29');
 
 export const CHAPTERS: Array<{ part: Part; arc: Arc }> = [
   { part: Parts.One, arc: Arcs.WelcometoAbyssTranspo },

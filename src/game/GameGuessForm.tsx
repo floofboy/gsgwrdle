@@ -50,7 +50,7 @@ export default function GameGuessForm({
               inputLabel: { sx: { color: 'white' } },
               htmlInput: { min: 1, max: LATEST_CHAPTER },
             }}
-            value={chapter}
+            value={chapter ?? ''}
             onChange={handleChapterChange}
             error={!!errorsByField.chapter}
             helperText={errorsByField.chapter}

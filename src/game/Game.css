@@ -7,6 +7,10 @@
   border-radius: 0.5rem;
 }
 
+.game .MuiSnackbar-root .MuiPaper-root {
+  background-color: rgb(125, 188, 125, 0.8);
+}
+
 .game .MuiTableCell-head {
   color: white;
   text-align: center;
@@ -102,6 +106,7 @@
 
 .game .guess.failed .results p:last-of-type {
   margin-left: auto;
+  justify-content: center;
 }
 
 .game tfoot .MuiTableCell-root {

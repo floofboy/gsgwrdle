@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Button, Snackbar } from '@mui/material';
+import { Alert, Button, Snackbar } from '@mui/material';
 import type { GameGuess, GameResult } from '../types/Game';
 import { MAX_GUESSES, getMatches } from '../helpers/gameHelper';
 import { Matches } from '../constants/enums/Matches';
@@ -67,10 +67,13 @@ export function GameShareResults({
 
       <Snackbar
         open={copied}
-        autoHideDuration={2500}
+        autoHideDuration={60000}
         onClose={() => setCopied(false)}
-        message="Results copied to clipboard"
-      />
+      >
+        <Alert severity="success" variant="filled" sx={{ width: '100%' }}>
+          Copied to clipboard!
+        </Alert>
+      </Snackbar>
     </>
   );
 }

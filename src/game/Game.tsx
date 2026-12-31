@@ -7,8 +7,8 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Paper from '@mui/material/Paper';
-import { BASE_DATE, DIALOGUES } from '../constants/dialogue';
-import { CHAPTERS, LATEST_CHAPTER } from '../constants/chapters';
+import { DIALOGUES } from '../constants/dialogue';
+import { BASE_DATE, CHAPTERS, LATEST_CHAPTER } from '../constants/chapters';
 import './Game.css';
 import type { GameResult } from '../types/Game';
 import { useLocalStorageWithDefault } from '../helpers/storageHelper';
@@ -30,6 +30,20 @@ import { GameShareResults } from './GameShareResults';
 import { MAX_GUESSES } from '../helpers/gameHelper';
 
 const MILLISECONDS_PER_DAY = 1000 * 60 * 60 * 24;
+
+const formatQuote = (
+  quote: string | React.ReactElement,
+): string | React.ReactElement => {
+  if (
+    typeof quote !== 'string' ||
+    quote.startsWith('[') ||
+    quote.startsWith('-')
+  ) {
+    return quote;
+  }
+
+  return `❝${quote}❞`;
+};
 
 export default function Game() {
   const gameHookValue = useLocalStorageWithDefault<GameResult>(
@@ -109,6 +123,7 @@ export default function Game() {
   ) => {
     const newCharacter = event.target.value as Character;
     setCharacter(newCharacter);
+    setErrorsByField({ ...errorsByField, character: '' });
   };
 
   const handleEnter = () => {
@@ -209,8 +224,8 @@ export default function Game() {
         <h4>
           Game #{days}: {new Date().toLocaleDateString('en-ca')}
         </h4>
-        <h2>❝{todaysDialogue.eng}❞</h2>
-        <h3>“{todaysDialogue.kr}”</h3>
+        <h2>{formatQuote(todaysDialogue.eng)}</h2>
+        <h3>{formatQuote(todaysDialogue.kr)}</h3>
       </Box>
 
       <Box className="info">
