@@ -165,6 +165,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.EHJ,
   },
   {
+    kr: <em>[현무 1팀 파이팅]</em>,
+    eng: <em>[Black Tortoise Team 1, fighting]</em>,
+    chapter: 195,
+    character: Characters.Choi,
+  },
+  {
     kr: '근데 그런 건 막내가 하는 거 아니다? 짬순이지.',
     eng: 'But that’s not for the youngest to do, yeah? There’s an order to things.',
     chapter: 240,
@@ -321,6 +327,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.KJK,
   },
   {
+    kr: '[내 가면이 성가실 줄이야….]',
+    eng: '[Who would have thought my mask would become such a nuisance….]',
+    chapter: 127,
+    character: Characters.Braun,
+  },
+  {
     kr: '네? 이상한 말씀을 하시네요···. 원래 감정은 논리적이지 않은 거랍니다. 130666 님.',
     eng: 'Huh? That\'s a strange thing to say... Emotions aren\'t supposed to be logical in the first place. 130666-nim.',
     chapter: 250,
@@ -337,6 +349,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'Hey. Why on earth do you keep doing that job?',
     chapter: 351,
     character: Characters.BSH,
+  },
+  {
+    kr: '고맙다. 힘든 상황에서 네가 친구라 많이 도움과 위로가 됐어. 그리고… 재밌는 순간도 많았고.',
+    eng: 'I appreciate it. Really, thank you. In difficult times, having you as a friend really helped and reassured me. And… there were a lot of fun moments, too.',
+    chapter: 127,
+    character: Characters.Braun,
   },
   {
     kr: '사람은 다 똑같이 귀한 거다.',
@@ -397,6 +415,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'You... were so arrogant.',
     chapter: 282,
     character: Characters.J3,
+  },
+  {
+    kr: '-타인에게 도움을 요청하는 것이 정상입니다.',
+    eng: '– It is natural to seek help from others.',
+    chapter: 124,
+    character: Characters.LJH,
   },
   {
     kr: '그러니까 관계자로서 건의합니다. 이런 방식으로 시민의 구조 자격을 판단하는 건 안 됩니다.',
@@ -585,6 +609,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.HYW,
   },
   {
+    kr: '[자, 식사를 마치면 기운이 날 겁니다….]',
+    eng: '[Once you finish eating, you’ll feel revitalized…]',
+    chapter: 123,
+    character: Characters.Braun,
+  },
+  {
     kr: '-예? 교육 시범에 참가하라니 대체 무슨 말인지··· 난 교사를 인터뷰하는 직종이지 내가 애들을 가르치는 직종은 아니란 말입니다. 세상에!',
     eng: '-Huh? Participate in an educational demonstration? What on earth does that even mean... I\'m in the business of interviewing teachers, not teaching kids. For heaven\'s sake!',
     chapter: 61,
@@ -703,6 +733,24 @@ export const DIALOGUES: Dialogue[] = [
     eng: '...I tried to save my beloved family.',
     chapter: 176,
     character: Characters.JH,
+  },
+  {
+    kr: (
+      <>
+        [자….]
+        <br />
+        나를 보세요.
+      </>
+    ),
+    eng: (
+      <>
+        [Now...]
+        <br />
+        Look at me.
+      </>
+    ),
+    chapter: 119,
+    character: Characters.Braun,
   },
   {
     kr: '하지만 저도 충분히 이해한답니다. 원래 원망이란 건 더 쉽고, 더 가까운 쪽을 향하잖아요. 그렇죠? 원망하셔도 괜찮지요. 제가 원하는 건 오직 하나뿐이랍니다···',

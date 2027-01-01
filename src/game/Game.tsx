@@ -48,7 +48,8 @@ const formatQuote = (
   if (
     typeof quote !== 'string' ||
     quote.startsWith('[') ||
-    quote.startsWith('-')
+    quote.startsWith('-') ||
+    quote.startsWith('–')
   ) {
     return quote;
   }
