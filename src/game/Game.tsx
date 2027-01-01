@@ -86,7 +86,7 @@ const getCompletionMessage = (game: GameResult) => {
 };
 
 const getDateFromGameNumber = (gameNumber: number) =>
-  BASE_DATE.plus({ days: gameNumber - 1 }).toISODate();
+  BASE_DATE.plus({ days: gameNumber - 1 });
 
 export default function Game() {
   const gameHookValue = useLocalStorageWithDefault<GameResult>(
@@ -102,24 +102,25 @@ export default function Game() {
   const game = nostalgiaMode ? nostalgiaGame : dailyGame;
   const setGame = nostalgiaMode ? setNostalgiaGame : setDailyGame;
 
-  const calculateDateDifferences = (date?: string) => {
-    const currentDate = DateTime.utc();
-    const storedDate = date
-      ? DateTime.fromISO(date, { zone: 'utc', setZone: true })
-      : currentDate;
-    const daysSinceStored = currentDate.diff(storedDate, 'days').days;
-    if (daysSinceStored < 0 || daysSinceStored > 1) {
-      setGame({ ...game, ...getDefaultGameContext() });
-    }
-
-    const daysSinceBase = currentDate.diff(BASE_DATE, 'days').days;
-    return Math.floor(daysSinceBase);
-  };
-  const today = calculateDateDifferences(game.date);
+  const currentDate = DateTime.utc();
+  const today = Math.floor(currentDate.diff(BASE_DATE, 'days').days);
   const todaysAnswer = DIALOGUES[today % DIALOGUES.length];
 
   const [gameNumber, setGameNumber] = useState(today + 1);
   const [answer, setAnswer] = useState(todaysAnswer);
+
+  const gameDate = getDateFromGameNumber(gameNumber);
+
+  if (!nostalgiaMode) {
+    const tomorrowsDate = getDateFromGameNumber(gameNumber + 1);
+    const storedDate = game.date
+      ? DateTime.fromISO(game.date, { zone: 'utc', setZone: true })
+      : currentDate;
+    if (storedDate < gameDate || storedDate > tomorrowsDate) {
+      setGame({ ...game, ...getDefaultGameContext() });
+    }
+  }
+
   const [errorsByField, setErrorsByField] = useState<Record<string, string>>(
     {},
   );
@@ -229,7 +230,7 @@ export default function Game() {
       />
       <Box className="quotes">
         <h4>
-          Game #{gameNumber}: {getDateFromGameNumber(gameNumber)}
+          Game #{gameNumber}: {gameDate.toISODate()}
         </h4>
         <h2>{formatQuote(answer, 'eng')}</h2>
         <h3>{formatQuote(answer, 'kr')}</h3>
@@ -278,9 +279,9 @@ export default function Game() {
                   </TableCell>
                   <TableCell style={{ verticalAlign: 'top' }}>
                     <p className={matches.character}>{guess.character}</p>
-                    <p className={matches.affiliations}>
+                    <Box className={`${matches.affiliations} result`}>
                       <CharacterAffiliations character={guess.character} />
-                    </p>
+                    </Box>
                   </TableCell>
                 </TableRow>
               );

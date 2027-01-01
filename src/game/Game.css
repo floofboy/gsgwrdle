@@ -42,6 +42,7 @@
 }
 
 .game .guess p,
+.game .guess div.result,
 .game .guess .results > div {
   font-size: large;
   padding: 1rem;
@@ -142,7 +143,6 @@
 .game > .MuiAlert-filled .MuiAlert-message {
   display: flex;
   font-weight: bold;
-  font-size: larger;
   overflow: hidden;
   padding: 1rem;
   align-items: center;
