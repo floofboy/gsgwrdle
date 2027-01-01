@@ -86,8 +86,7 @@
   gap: 1rem;
 }
 
-.game .guess .results button,
-.game tfoot button {
+.game .guess .results button {
   border: none;
   border-radius: 0px;
   width: 100%;

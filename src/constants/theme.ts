@@ -38,6 +38,7 @@ export const theme = createTheme({
     },
     text: {
       primary: '#ffffff',
+      disabled: '#6ebbe3',
     },
   },
   components: {

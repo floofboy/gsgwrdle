@@ -38,6 +38,10 @@
   color: var(--mui-palette-secondary-light);
 }
 
+.game .info .MuiFormControlLabel-root.Mui-disabled {
+  opacity: 60%;
+}
+
 .game .info .caption {
   font-size: smaller;
   opacity: 60%;

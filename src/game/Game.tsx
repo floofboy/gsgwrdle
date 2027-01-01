@@ -84,17 +84,22 @@ const getCompletionMessage = (game: GameResult) => {
   }
 };
 
+const getDateFromGameNumber = (gameNumber: number) =>
+  BASE_DATE.plus({ days: gameNumber - 1 }).toISODate();
+
 export default function Game() {
   const gameHookValue = useLocalStorageWithDefault<GameResult>(
     GAME_CONTEXT_KEY,
     getDefaultGameContext(),
   );
-  const [game, setGame] = gameHookValue;
-  const handleGuideModeChange = (
-    event: React.ChangeEvent<HTMLInputElement>,
-  ) => {
-    setGame({ ...game, guideMode: event.target.checked });
-  };
+  const [dailyGame, setDailyGame] = gameHookValue;
+  const [nostalgiaGame, setNostalgiaGame] = useState<GameResult>({
+    ...getDefaultGameContext(),
+    guideMode: dailyGame.guideMode,
+  });
+  const [nostalgiaMode, setNostalgiaMode] = useState(false);
+  const game = nostalgiaMode ? nostalgiaGame : dailyGame;
+  const setGame = nostalgiaMode ? setNostalgiaGame : setDailyGame;
 
   const calculateDateDifferences = (date?: string) => {
     const currentDate = DateTime.utc();
@@ -110,9 +115,10 @@ export default function Game() {
     return Math.floor(daysSinceBase);
   };
   const today = calculateDateDifferences(game.date);
-  const todaysDialogue = DIALOGUES[today % DIALOGUES.length];
-  const todaysChapter = CHAPTERS[todaysDialogue.chapter];
+  const todaysAnswer = DIALOGUES[today % DIALOGUES.length];
 
+  const [gameNumber, setGameNumber] = useState(today + 1);
+  const [answer, setAnswer] = useState(todaysAnswer);
   const [errorsByField, setErrorsByField] = useState<Record<string, string>>(
     {},
   );
@@ -177,14 +183,41 @@ export default function Game() {
     };
 
     const guessed =
-      chapter === todaysDialogue.chapter &&
-      character === todaysDialogue.character;
+      chapter === answer.chapter && character === answer.character;
     const maxGuessesReached = newGame.guesses.length === MAX_GUESSES;
     newGame.complete = guessed || maxGuessesReached;
     newGame.failed = maxGuessesReached && !guessed;
 
     setErrorsByField({});
     setGame(newGame);
+  };
+
+  const handleGuideModeChange = (event: React.ChangeEvent<HTMLInputElement>) =>
+    setGame({ ...game, guideMode: event.target.checked });
+  const handleNostalgiaModeChanged = (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => {
+    setNostalgiaMode(event.target.checked);
+    setErrorsByField({});
+    setChapter('');
+    setCharacter('');
+
+    if (event.target.checked) {
+      rerollAnswer();
+    } else {
+      setAnswer(todaysAnswer);
+      setGameNumber(today + 1);
+    }
+  };
+
+  const rerollAnswer = () => {
+    const randomGameIndex = Math.floor(Math.random() * today);
+    setAnswer(DIALOGUES[randomGameIndex]);
+    setGameNumber(randomGameIndex + 1);
+    setNostalgiaGame({ ...nostalgiaGame, ...getDefaultGameContext() });
+    setErrorsByField({});
+    setChapter('');
+    setCharacter('');
   };
 
   return (
@@ -195,16 +228,18 @@ export default function Game() {
       />
       <Box className="quotes">
         <h4>
-          Game #{today + 1}: {new Date().toLocaleDateString('en-ca')}
+          Game #{gameNumber}: {getDateFromGameNumber(gameNumber)}
         </h4>
-        <h2>{formatQuote(todaysDialogue, 'eng')}</h2>
-        <h3>{formatQuote(todaysDialogue, 'kr')}</h3>
+        <h2>{formatQuote(answer, 'eng')}</h2>
+        <h3>{formatQuote(answer, 'kr')}</h3>
       </Box>
 
       <GameInfo
         game={game}
         guideMode={game.guideMode}
         handleGuideModeChange={handleGuideModeChange}
+        nostalgiaMode={nostalgiaMode}
+        handleNostalgiaModeChanged={handleNostalgiaModeChanged}
       />
 
       <TableContainer component={Paper}>
@@ -217,7 +252,7 @@ export default function Game() {
           </TableHead>
           <TableBody>
             {game.guesses.map((guess) => {
-              const matches = getMatches(todaysDialogue, guess);
+              const matches = getMatches(answer, guess);
               return (
                 <TableRow
                   className="guess"
@@ -229,10 +264,12 @@ export default function Game() {
                     </p>
                     <p className={matches.chapter}>
                       <span>Ch. {guess.chapter}</span>
-                      {guess.chapter > todaysDialogue.chapter &&
-                        game.guideMode && <DownIcon />}
-                      {guess.chapter < todaysDialogue.chapter &&
-                        game.guideMode && <UpIcon />}
+                      {guess.chapter > answer.chapter && game.guideMode && (
+                        <DownIcon />
+                      )}
+                      {guess.chapter < answer.chapter && game.guideMode && (
+                        <UpIcon />
+                      )}
                     </p>
                     <p className={matches.arc}>
                       {CHAPTERS[guess.chapter]?.arc ?? 'Not Found'}
@@ -257,21 +294,26 @@ export default function Game() {
               />
             )}
             {game.failed && (
-              <TableRow className="guess failed">
-                <TableCell style={{ verticalAlign: 'top' }}>
-                  <p>Part {todaysChapter.part}</p>
-                  <p>Ch. {todaysDialogue.chapter}</p>
-                  <p>{todaysChapter.arc}</p>
-                </TableCell>
-                <TableCell style={{ verticalAlign: 'top' }}>
-                  <p>{todaysDialogue.character}</p>
-                  <p>
-                    <CharacterAffiliations
-                      character={todaysDialogue.character}
-                    />
-                  </p>
-                </TableCell>
-              </TableRow>
+              <>
+                <TableRow>
+                  <TableCell colSpan={2} align="center">
+                    The Answer
+                  </TableCell>
+                </TableRow>
+                <TableRow className="guess failed">
+                  <TableCell style={{ verticalAlign: 'top' }}>
+                    <p>Part {CHAPTERS[answer.chapter]?.part}</p>
+                    <p>Ch. {answer.chapter}</p>
+                    <p>{CHAPTERS[answer.chapter]?.arc}</p>
+                  </TableCell>
+                  <TableCell style={{ verticalAlign: 'top' }}>
+                    <p>{answer.character}</p>
+                    <p>
+                      <CharacterAffiliations character={answer.character} />
+                    </p>
+                  </TableCell>
+                </TableRow>
+              </>
             )}
             {game.complete && (
               <>
@@ -281,24 +323,41 @@ export default function Game() {
                       <Box>{getCompletionMessage(game)}</Box>
                       <Box>
                         <GameShareResults
-                          today={today}
-                          answer={todaysDialogue}
+                          gameNumber={gameNumber}
+                          answer={answer}
                           game={game}
                           guideMode={game.guideMode}
+                          nostalgiaMode={nostalgiaMode}
                         />
                       </Box>
                     </Box>
                   </TableCell>
                 </TableRow>
-                <TableRow className="guess">
-                  <TableCell colSpan={2}>
-                    <GameCountdown
-                      today={today}
-                      game={game}
-                      setGame={setGame}
-                    />
-                  </TableCell>
-                </TableRow>
+                {nostalgiaMode && (
+                  <TableRow className="guess">
+                    <TableCell colSpan={2}>
+                      <Button
+                        onClick={rerollAnswer}
+                        variant="contained"
+                        color="secondary"
+                        fullWidth
+                      >
+                        Try again?
+                      </Button>
+                    </TableCell>
+                  </TableRow>
+                )}
+                {!nostalgiaMode && (
+                  <TableRow className="guess">
+                    <TableCell colSpan={2}>
+                      <GameCountdown
+                        today={today}
+                        game={game}
+                        setGame={setGame}
+                      />
+                    </TableCell>
+                  </TableRow>
+                )}
               </>
             )}
           </TableBody>
@@ -308,7 +367,9 @@ export default function Game() {
                 <TableCell colSpan={2} align="right">
                   <Button
                     onClick={handleEnter}
-                    disabled={game.failed || game.complete}
+                    variant="contained"
+                    color="secondary"
+                    fullWidth
                   >
                     Enter
                   </Button>

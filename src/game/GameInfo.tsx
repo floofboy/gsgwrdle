@@ -12,10 +12,16 @@ export default function GameInfo({
   game,
   guideMode = false,
   handleGuideModeChange,
+  nostalgiaMode,
+  handleNostalgiaModeChanged,
 }: {
   game: GameResult;
   guideMode?: boolean;
   handleGuideModeChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
+  nostalgiaMode: boolean;
+  handleNostalgiaModeChanged: (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => void;
 }) {
   const [showHowToPlay, setShowHowToPlay] = useState(false);
   const [showGameModes, setShowGameModes] = useState(false);
@@ -127,10 +133,29 @@ export default function GameInfo({
           would indicate the actual chapter is before Ch. 130.
         </p>
 
-        {/* <p>
-        <FormControlLabel control={<Checkbox color="secondary" />} label="Infinite Mode" /><br />
-        This mode allows you play through random past GSGWrdle games.
-      </p> */}
+        <p>
+          <FormControlLabel
+            control={
+              <Checkbox
+                color="secondary"
+                checked={nostalgiaMode}
+                onChange={handleNostalgiaModeChanged}
+                sx={{
+                  color: '#6ebbe3',
+                  '&.Mui-checked': {
+                    color: '#6ebbe3',
+                  },
+                }}
+              />
+            }
+            label="Nostalgia Mode"
+          />
+          <br />
+          This mode allows you play through random past GSGWrdle games.{' '}
+          <strong>Your Nostalgia Mode progress will not be saved</strong> on
+          refresh, on exiting Nostalgia Mode, or after you start a new game.
+          However, exiting Nostalgia Mode will restore your daily game progress.
+        </p>
       </Box>
     </Box>
   );

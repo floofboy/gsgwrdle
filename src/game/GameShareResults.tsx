@@ -11,21 +11,32 @@ const MATCHES_TO_EMOJIS: Record<Match, string> = {
 };
 
 export function GameShareResults({
-  today,
+  gameNumber,
   answer,
   game,
   guideMode = false,
+  nostalgiaMode = false,
 }: {
-  today: number;
+  gameNumber: number;
   answer: GameGuess;
   game: GameResult;
   guideMode?: boolean;
+  nostalgiaMode?: boolean;
 }) {
   const [copied, setCopied] = useState(false);
   const results = [
-    `GSGWrdle #${today + 1}: ${game.failed ? 'X' : game.guesses.length}/${MAX_GUESSES} ${guideMode ? '[Guided]' : ''}`,
-    '📝⚔️🔢🧑‍💼🏢',
+    `GSGWrdle #${gameNumber}: ${game.failed ? 'X' : game.guesses.length}/${MAX_GUESSES}`,
   ];
+
+  if (guideMode || nostalgiaMode) {
+    const modes = [];
+    if (guideMode) modes.push('[Guided]');
+    if (nostalgiaMode) modes.push('[Nostalgia]');
+    results.push(modes.join(' '));
+  }
+
+  results.push('---', '📝⚔️🔢🧑‍💼🏢');
+
   for (const guess of game.guesses) {
     const matches = getMatches(answer, guess);
     let guessDisplay = '';
@@ -40,7 +51,7 @@ export function GameShareResults({
     results.push(guessDisplay);
   }
 
-  let text = results.join('\n');
+  let text = `${results.join('\n')}\n`;
   const handleShare = async () => {
     const usesTouchScreen = window.matchMedia('(pointer: coarse)').matches;
     const hasSmallScreen = window.innerWidth <= 800;
