@@ -1,6 +1,6 @@
-import { createTheme } from '@mui/material';
+import { createTheme, type ThemeOptions } from '@mui/material';
 
-export const theme = createTheme({
+export const themeOptions: ThemeOptions = {
   cssVariables: true,
   typography: {
     fontFamily: ['Galmuri11', 'Galmuri14', '"Noto Sans"', 'sans-serif'].join(
@@ -19,9 +19,11 @@ export const theme = createTheme({
     secondary: {
       main: '#4e7899',
       light: '#6ebbe3',
+      dark: '#12234a',
     },
     info: {
       main: '#4e7899',
+      contrastText: '#473245',
     },
     // green
     success: {
@@ -38,6 +40,7 @@ export const theme = createTheme({
     },
     text: {
       primary: '#ffffff',
+      secondary: '#0e1b31',
       disabled: '#6ebbe3',
     },
   },
@@ -53,6 +56,47 @@ export const theme = createTheme({
           },
         }),
       },
+    },
+  },
+};
+
+export const theme = createTheme(themeOptions);
+export const choiTheme = createTheme({
+  ...themeOptions,
+  palette: {
+    // yellow
+    primary: {
+      main: '#fefbc1',
+      light: '#ffffbe',
+      [100]: '#dbe1ff',
+      dark: '#f4e39c',
+    },
+    // dusty red
+    secondary: {
+      main: '#ca859a',
+      light: '#ffebf1',
+      dark: '#7c667c',
+    },
+    info: {
+      main: '#ca859a',
+    },
+    // green
+    success: {
+      main: '#6aad97',
+    },
+    // yellow
+    warning: {
+      main: '#fded9d',
+    },
+    // yellow
+    background: {
+      default: '#fded9d',
+      paper: '#ebc796',
+    },
+    text: {
+      primary: '#594557',
+      secondary: '#1a181a',
+      disabled: '#322332',
     },
   },
 });

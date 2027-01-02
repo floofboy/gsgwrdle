@@ -19,7 +19,7 @@ import {
 import GameGuessForm from './GameGuessForm';
 import { Alert, Link, TableFooter } from '@mui/material';
 import CharacterAffiliations from './CharacterAffiliations';
-import { useState } from 'react';
+import { useState, type SetStateAction } from 'react';
 import { Characters, type Character } from '../constants/enums/Characters';
 import { GameShareResults } from './GameShareResults';
 import { MAX_GUESSES, getMatches } from '../helpers/gameHelper';
@@ -28,6 +28,15 @@ import GameCountdown from './GameCountdown';
 import GameInfo from './GameInfo';
 import DownIcon from '@mui/icons-material/KeyboardArrowDown';
 import UpIcon from '@mui/icons-material/KeyboardArrowUp';
+
+const DIALOGUES_BY_CHARACTER: Record<Character, Dialogue[]> = DIALOGUES.reduce(
+  (dialogues, dialogue) => {
+    dialogues[dialogue.character] ??= [];
+    dialogues[dialogue.character].push(dialogue);
+    return dialogues;
+  },
+  {} as Record<Character, Dialogue[]>,
+);
 
 const QUOTES = {
   kr: {
@@ -88,7 +97,13 @@ const getCompletionMessage = (game: GameResult) => {
 const getDateFromGameNumber = (gameNumber: number) =>
   BASE_DATE.plus({ days: gameNumber - 1 });
 
-export default function Game() {
+export default function Game({
+  characterMode,
+  setCharacterMode,
+}: {
+  characterMode: Character | undefined;
+  setCharacterMode: React.Dispatch<SetStateAction<Character | undefined>>;
+}) {
   const gameHookValue = useLocalStorageWithDefault<GameResult>(
     GAME_CONTEXT_KEY,
     getDefaultGameContext(),
@@ -99,15 +114,18 @@ export default function Game() {
     guideMode: dailyGame.guideMode,
   });
   const [nostalgiaMode, setNostalgiaMode] = useState(false);
-  const game = nostalgiaMode ? nostalgiaGame : dailyGame;
-  const setGame = nostalgiaMode ? setNostalgiaGame : setDailyGame;
+  const [dialogues, setDialogues] = useState(
+    characterMode ? DIALOGUES_BY_CHARACTER[characterMode] : DIALOGUES,
+  );
+  const game = nostalgiaMode || characterMode ? nostalgiaGame : dailyGame;
+  const setGame =
+    nostalgiaMode || characterMode ? setNostalgiaGame : setDailyGame;
 
   const currentDate = DateTime.utc();
   const today = Math.floor(currentDate.diff(BASE_DATE, 'days').days);
-  const todaysAnswer = DIALOGUES[today % DIALOGUES.length];
 
   const [gameNumber, setGameNumber] = useState(today + 1);
-  const [answer, setAnswer] = useState(todaysAnswer);
+  const [answer, setAnswer] = useState(dialogues[today % dialogues.length]);
   const gameDate = getDateFromGameNumber(gameNumber);
 
   if (!nostalgiaMode) {
@@ -124,7 +142,9 @@ export default function Game() {
     {},
   );
   const [chapter, setChapter] = useState<number | ''>();
-  const [character, setCharacter] = useState<Character | ''>('');
+  const [character, setCharacter] = useState<Character | ''>(
+    characterMode ? Characters.Choi : '',
+  );
   const handleChapterChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (!event.target.value) {
       setChapter('');
@@ -195,37 +215,79 @@ export default function Game() {
 
   const handleGuideModeChange = (event: React.ChangeEvent<HTMLInputElement>) =>
     setGame({ ...game, guideMode: event.target.checked });
+  const handleCharacterModeChanged = (
+    event: React.ChangeEvent<HTMLInputElement>,
+    newCharacter = Characters.Choi,
+  ) => {
+    setCharacterMode(event.target.checked ? newCharacter : undefined);
+    setErrorsByField({});
+    setChapter('');
+
+    if (event.target.checked) {
+      setCharacter(newCharacter);
+      setDialogues(DIALOGUES_BY_CHARACTER[newCharacter]);
+
+      if (nostalgiaMode) {
+        rerollAnswer(newCharacter);
+      } else {
+        setAnswer(
+          DIALOGUES_BY_CHARACTER[newCharacter][today % dialogues.length],
+        );
+      }
+    } else {
+      setCharacter('');
+      setDialogues(DIALOGUES);
+
+      if (nostalgiaMode) {
+        rerollAnswer();
+      } else {
+        setAnswer(DIALOGUES[today % dialogues.length]);
+      }
+    }
+  };
   const handleNostalgiaModeChanged = (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
     setNostalgiaMode(event.target.checked);
     setErrorsByField({});
     setChapter('');
-    setCharacter('');
 
     if (event.target.checked) {
+      nostalgiaGame.guideMode = dailyGame.guideMode;
       rerollAnswer();
+    } else if (characterMode) {
+      setCharacter(characterMode);
+      setAnswer(
+        DIALOGUES_BY_CHARACTER[characterMode][today % dialogues.length],
+      );
+      setGameNumber(today + 1);
     } else {
-      setAnswer(todaysAnswer);
+      dailyGame.guideMode = nostalgiaGame.guideMode;
+      setCharacter('');
+      setAnswer(DIALOGUES[today % dialogues.length]);
       setGameNumber(today + 1);
     }
   };
 
-  const rerollAnswer = () => {
+  const rerollAnswer = (forCharacter = characterMode) => {
     const randomGameIndex = Math.floor(Math.random() * today);
-    setAnswer(DIALOGUES[randomGameIndex]);
+    setAnswer(
+      forCharacter
+        ? DIALOGUES_BY_CHARACTER[forCharacter][randomGameIndex]
+        : DIALOGUES[randomGameIndex],
+    );
     setGameNumber(randomGameIndex + 1);
     setNostalgiaGame({ ...nostalgiaGame, ...getDefaultGameContext() });
     setErrorsByField({});
     setChapter('');
-    setCharacter('');
+    setCharacter(characterMode ? characterMode : '');
   };
 
   return (
     <Box className="game">
       <img
-        src="./kse.png"
-        alt="An image of KSE peeking out from behind the quotes"
+        src={`./${characterMode ? 'choi' : 'kse'}.png`}
+        alt={`An image of ${characterMode ? 'Agent Choi' : 'Kim Soleum'} peeking out from behind the quotes`}
       />
       <Box className="quotes">
         <h4>
@@ -241,6 +303,8 @@ export default function Game() {
         handleGuideModeChange={handleGuideModeChange}
         nostalgiaMode={nostalgiaMode}
         handleNostalgiaModeChanged={handleNostalgiaModeChanged}
+        characterMode={characterMode}
+        handleCharacterModeChanged={handleCharacterModeChanged}
       />
 
       <TableContainer component={Paper}>
@@ -287,6 +351,7 @@ export default function Game() {
             })}
             {!game.complete && game.guesses?.length !== MAX_GUESSES && (
               <GameGuessForm
+                characterMode={characterMode}
                 chapter={chapter}
                 handleChapterChange={handleChapterChange}
                 character={character}
@@ -327,6 +392,7 @@ export default function Game() {
                           gameNumber={gameNumber}
                           answer={answer}
                           game={game}
+                          characterMode={characterMode}
                           guideMode={game.guideMode}
                           nostalgiaMode={nostalgiaMode}
                         />
@@ -338,7 +404,7 @@ export default function Game() {
                   <TableRow className="guess">
                     <TableCell colSpan={2}>
                       <Button
-                        onClick={rerollAnswer}
+                        onClick={() => rerollAnswer()}
                         variant="contained"
                         color="secondary"
                         fullWidth
@@ -381,7 +447,10 @@ export default function Game() {
         </Table>
       </TableContainer>
       <Alert variant="filled" severity="info" icon={false}>
-        <img src="./kse.png" />
+        <img
+          src={`./${characterMode ? 'choi' : 'kse'}.png`}
+          alt={`${characterMode ? characterMode : 'Kim Soleum'} peeking out from the side of the infobox.`}
+        />
         <span>
           Have a favourite piece of dialogue you want to see? Add it to the{' '}
           <Link href="https://drive.proton.me/urls/30AMAWENQW#suigbBVICb2u">

@@ -33,11 +33,6 @@
   margin: 1rem 0;
 }
 
-.game .info .MuiFormControlLabel-label {
-  font-weight: bold;
-  color: var(--mui-palette-secondary-light);
-}
-
 .game .info .MuiFormControlLabel-root.Mui-disabled {
   opacity: 60%;
 }

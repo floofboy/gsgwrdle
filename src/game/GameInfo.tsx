@@ -1,4 +1,4 @@
-import { Box, Button, Checkbox, FormControlLabel, Stack } from '@mui/material';
+import { Box, Button, Stack } from '@mui/material';
 import DownIcon from '@mui/icons-material/KeyboardArrowDown';
 import UpIcon from '@mui/icons-material/KeyboardArrowUp';
 import InfoIcon from '@mui/icons-material/Info';
@@ -7,6 +7,9 @@ import { MAX_GUESSES } from '../helpers/gameHelper';
 import React, { useState } from 'react';
 import type { GameResult } from '../types/Game';
 import './GameInfo.css';
+import GameModeCheckbox from './GameModeCheckbox';
+import { Characters, type Character } from '../constants/enums/Characters';
+import { DateTime } from 'luxon';
 
 export default function GameInfo({
   game,
@@ -14,6 +17,8 @@ export default function GameInfo({
   handleGuideModeChange,
   nostalgiaMode,
   handleNostalgiaModeChanged,
+  characterMode,
+  handleCharacterModeChanged,
 }: {
   game: GameResult;
   guideMode?: boolean;
@@ -22,9 +27,16 @@ export default function GameInfo({
   handleNostalgiaModeChanged: (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => void;
+  characterMode: Character | undefined;
+  handleCharacterModeChanged: (
+    event: React.ChangeEvent<HTMLInputElement>,
+  ) => void;
 }) {
   const [showHowToPlay, setShowHowToPlay] = useState(false);
   const [showGameModes, setShowGameModes] = useState(false);
+  const searchParams = new URLSearchParams(window.location.search);
+  const choiModeVisible =
+    DateTime.utc() >= DateTime.utc(2027, 4, 1) || searchParams.has('choiMode');
   const handleShowGameModes = () => {
     if (!showGameModes) {
       setShowHowToPlay(false);
@@ -71,9 +83,9 @@ export default function GameInfo({
         }}
       >
         <p>
-          You have {MAX_GUESSES} guesses to identify who said this dialogue
-          line, and where it was said. After each guess, you'll receive clues to
-          lead you closer to escape:
+          You have {MAX_GUESSES} guesses to identify where this dialogue line
+          was said{`${characterMode ? '' : ', and who said it'}`}. After each
+          guess, you'll receive clues to lead you closer to escape:
         </p>
 
         <p>
@@ -83,9 +95,8 @@ export default function GameInfo({
 
         <p>
           <span className="partial">Yellow boxes</span> indicate the answer is
-          similar to your guess. For chapters, its part or arc may match. For
-          characters or affiliations, the character who said it may share some
-          affiliations with the character you guessed.
+          similar to your guess. For chapters, its part or arc may match.
+          {`${characterMode ? '' : ' For characters or affiliations, the character who said it may share some affiliations with the character you guessed.'}`}
         </p>
 
         <p>
@@ -100,22 +111,12 @@ export default function GameInfo({
         }}
       >
         <p>
-          <FormControlLabel
-            control={
-              <Checkbox
-                color="secondary"
-                checked={guideMode}
-                onChange={handleGuideModeChange}
-                disabled={!!game.guesses?.length}
-                sx={{
-                  color: '#6ebbe3',
-                  '&.Mui-checked': {
-                    color: '#6ebbe3',
-                  },
-                }}
-              />
-            }
-            label="Guide Mode"
+          <GameModeCheckbox
+            choiMode={characterMode === Characters.Choi}
+            checked={guideMode}
+            handleChange={handleGuideModeChange}
+            disabled={!!game.guesses?.length}
+            mode="Guide"
           />
           <span className="caption">
             *This cannot be modified once a game has begun.
@@ -134,28 +135,31 @@ export default function GameInfo({
         </p>
 
         <p>
-          <FormControlLabel
-            control={
-              <Checkbox
-                color="secondary"
-                checked={nostalgiaMode}
-                onChange={handleNostalgiaModeChanged}
-                sx={{
-                  color: '#6ebbe3',
-                  '&.Mui-checked': {
-                    color: '#6ebbe3',
-                  },
-                }}
-              />
-            }
-            label="Nostalgia Mode"
+          <GameModeCheckbox
+            choiMode={characterMode === Characters.Choi}
+            checked={nostalgiaMode}
+            handleChange={handleNostalgiaModeChanged}
+            mode="Nostalgia"
           />
           <br />
-          This mode allows you play through random past GSGWrdle games.{' '}
+          This mode allows you play through random past games.{' '}
           <strong>Your Nostalgia Mode progress will not be saved</strong> on
           refresh, on exiting Nostalgia Mode, or after you start a new game.
           However, exiting Nostalgia Mode will restore your daily game progress.
         </p>
+
+        {choiModeVisible && (
+          <p>
+            <GameModeCheckbox
+              choiMode={characterMode === Characters.Choi}
+              checked={characterMode === Characters.Choi}
+              handleChange={(event) => handleCharacterModeChanged(event)}
+              mode="Choi"
+            />
+            <br />
+            In this mode, all the quotes are from Agent Choi.
+          </p>
+        )}
       </Box>
     </Box>
   );

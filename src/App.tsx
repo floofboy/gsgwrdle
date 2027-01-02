@@ -1,16 +1,42 @@
 import Game from './game/Game';
 import './App.css';
 import { ThemeProvider } from '@mui/material';
-import { theme } from './constants/theme';
+import { theme, choiTheme } from './constants/theme';
+import { useState } from 'react';
+import { DateTime } from 'luxon';
+import Box from '@mui/material/Box';
+import { type Character, Characters } from './constants/enums/Characters';
+import { getGameTitle } from './helpers/gameHelper';
 
 export default function App() {
+  const searchParams = new URLSearchParams(window.location.search);
+  const choiModeEnabledByDefault =
+    DateTime.utc().toISODate() === '2027-04-01' || searchParams.has('choiMode');
+  const [characterMode, setCharacterMode] = useState<Character | undefined>(
+    choiModeEnabledByDefault ? Characters.Choi : undefined,
+  );
+
   return (
-    <ThemeProvider theme={theme}>
+    <ThemeProvider
+      theme={characterMode === Characters.Choi ? choiTheme : theme}
+    >
+      <Box
+        className="background"
+        sx={{
+          backgroundImage:
+            characterMode === Characters.Choi
+              ? 'url("./background-choi.png")'
+              : '',
+        }}
+      ></Box>
       <header>
-        <h1>GSGWrdle</h1>
+        <h1>{getGameTitle(characterMode)}</h1>
       </header>
       <main>
-        <Game />
+        <Game
+          characterMode={characterMode}
+          setCharacterMode={setCharacterMode}
+        />
       </main>
       <footer>
         <a
@@ -25,7 +51,7 @@ export default function App() {
         <a href="https://edermunizz.itch.io/pixel-art-city-backgrounds">
           Pixel Art City Backgrounds
         </a>{' '}
-        paid asset pack. The Kim Soleum graphic was commissioned from{' '}
+        paid asset pack. The GSGW graphics were commissioned from{' '}
         <a href="https://x.com/fizzyjacuzzi">@fizzyjacuzzi</a> and used for this
         website with permission. All included dialogue as well as image assets
         belong to their respective owners, and are not included under the MIT

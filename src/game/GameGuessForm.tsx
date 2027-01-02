@@ -12,42 +12,37 @@ type EventHandler = (event: React.ChangeEvent<HTMLInputElement>) => void;
 const FIELD_STYLE_OVERRIDES = {
   minWidth: 125,
   width: '100%',
-  fontFamily: 'Galmuri11, sans-serif;',
-  '& .MuiSelect-select': {
-    fontFamily: 'Galmuri11, sans-serif;',
-  },
   color: 'white',
   '.MuiSvgIcon-root': {
-    color: 'white',
+    color: 'text.primary',
   },
   '& .MuiFormHelperText-root': {
-    fontFamily: 'Galmuri11, sans-serif;',
     margin: 0,
     fontSize: 'small !important;',
   },
   '& .MuiInputBase-input': {
-    fontFamily: 'Galmuri11, sans-serif;',
-    color: 'white',
+    color: 'text.primary',
   },
   '& .MuiFormHelperText-root:not(.Mui-error)': {
-    color: 'rgba(255, 255, 255, 0.7)',
+    color: 'text.primary',
   },
   '& .MuiInputLabel-root': {
-    fontFamily: 'Galmuri11, sans-serif;',
-    color: 'white',
+    color: 'text.primary',
   },
   '.MuiOutlinedInput-notchedOutline': {
-    borderColor: 'rgba(255, 255, 255, 0.7)',
+    borderColor: 'text.primary',
   },
 };
 
 export default function GameGuessForm({
+  characterMode,
   chapter,
   handleChapterChange,
   character,
   handleCharacterChange,
   errorsByField,
 }: {
+  characterMode: Character | undefined;
   chapter?: number | '';
   handleChapterChange: EventHandler;
   character: Character | '';
@@ -73,7 +68,7 @@ export default function GameGuessForm({
             helperText={errorsByField.chapter}
           />
           {chapter && CHAPTERS[chapter] && (
-            <p>
+            <p className="info">
               (Part {CHAPTERS[chapter]?.part}) {CHAPTERS[chapter]?.arc}
             </p>
           )}
@@ -117,6 +112,7 @@ export default function GameGuessForm({
             onChange={handleCharacterChange}
             error={!!errorsByField.character}
             helperText={errorsByField.character}
+            disabled={characterMode !== undefined}
           >
             <MenuItem key="N/A" disabled></MenuItem>
             {Object.values(Characters).map((character) => (
@@ -125,10 +121,12 @@ export default function GameGuessForm({
               </MenuItem>
             ))}
           </TextField>
-          {character && (
-            <p>
-              <CharacterAffiliations character={character} />
-            </p>
+          {(character || characterMode) && (
+            <Box className="info">
+              <CharacterAffiliations
+                character={character || characterMode || Characters.Choi}
+              />
+            </Box>
           )}
         </Box>
       </TableCell>

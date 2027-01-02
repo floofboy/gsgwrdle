@@ -6,6 +6,14 @@ import type { GameGuess } from '../types/Game';
 
 export const MAX_GUESSES = 6;
 
+export const getGameTitle = (character: Character | undefined) => {
+  if (!character) return 'GSGWrdle';
+  const normalizedCharacterName = character
+    ?.replace('Agent', '')
+    ?.replace(' ', '');
+  return `${normalizedCharacterName.charAt(0)?.toUpperCase()}${normalizedCharacterName.slice(1)?.toLowerCase()}rdle`;
+};
+
 /**
  * Does a simple comparison of the answer and guess values to return
  * the correct match.

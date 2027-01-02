@@ -387,6 +387,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.BSH,
   },
   {
+    kr: '오 안녕하세요 사원님ㅋㅋㅋ 돈 좀 많이 필요하세요?',
+    eng: 'Oh hello, Mr. Employee lolol. Need some extra cash?',
+    chapter: 30,
+    character: Characters.Choi,
+  },
+  {
     kr: '고맙다. 힘든 상황에서 네가 친구라 많이 도움과 위로가 됐어. 그리고… 재밌는 순간도 많았고.',
     eng: 'I appreciate it. Really, thank you. In difficult times, having you as a friend really helped and reassured me. And… there were a lot of fun moments, too.',
     chapter: 127,
@@ -657,6 +663,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.Braun,
   },
   {
+    kr: '선생님 대단하시네요. 아, 제가 원래 사람 만나면 자꾸 선생님으로 불러서.',
+    eng: 'You’re amazing, teacher. Oh, I tend to call people ‘teacher’ when I meet them.',
+    chapter: 2,
+    character: Characters.BSH,
+  },
+  {
     kr: '좀 쉬고 있어. …포도야.',
     eng: 'Take a break. …Grapes.',
     chapter: 201,
@@ -795,6 +807,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.RJK,
   },
   {
+    kr: '요새 세상엔 선생님 같은 사람이 드물잖아요. 막, 단호하게 맞다 아니다 이야기 못 하고 \'제 생각에는 ~같아요 같은 화법을 쓰 게 되는데. 장담하신 만큼 꼭 좋은 결과로 돌아왔으 면 좋겠네요.',
+    eng: 'There aren’t many people like you these days. You know, who can firmly say what’s right or wrong, instead of speaking in vague terms like ‘I think it might be…’ I hope the outcome matches your confidence.',
+    chapter: 2,
+    character: Characters.BSH,
+  },
+  {
     kr: '그래서 저도 선별해 보려고요, 노루 님.',
     eng: 'I\'m going to try to narrow it down too, Roe Deer-nim.',
     chapter: 240,
@@ -894,6 +912,12 @@ export const DIALOGUES: Dialogue[] = [
     kr: '…자기는 착한 사람 덕에 목숨 건졌으면 그런 이야기 하지 말죠?',
     eng: '…If you owe your life to someone kind, you should stop saying things like that, don’t you think?',
     chapter: 45,
+    character: Characters.GYE,
+  },
+  {
+    kr: '저기, 좀··· 부담스러우시죠. 사람들이 자꾸 의지하려고 하는 거요. 다들 무섭고 불안해서 그러는 거니까, 너무 염 치없다고 환멸 느끼진 않으셨으면···',
+    eng: 'You must feel a bit pressured. People keep leaning on you. They’re scared and anxious, so I hope you don’t find it too exhausting or distasteful…',
+    chapter: 4,
     character: Characters.GYE,
   },
   {
@@ -997,6 +1021,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'Some people inherit a silver heart, while others inherit a cassette tape... or so they say. You\'d better choose someone who\'s a good match.',
     chapter: 56,
     character: Characters.RJK,
+  },
+  {
+    kr: '죽은 사람을 살릴 수도 있습니까.',
+    eng: 'Can it bring the dead back to life?',
+    chapter: 5,
+    character: Characters.JH,
   },
   {
     kr: '네가 정말 요원인 데에 걸겠다. 양손으로 잡아서, 심신을 바로 하듯 들어라!',
@@ -1131,6 +1161,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'Explain your item within 200 seconds.',
     chapter: 44,
     character: Characters.LJH,
+  },
+  {
+    kr: '우리 거지야ㅠㅠ 돈 많은 너희가 참아! ',
+    eng: 'We’re completely broke ㅠㅠ You rich guys suck it up!',
+    chapter: 160,
+    character: Characters.Choi,
   },
   {
     kr: '허어어어, 으악, 이 망할 마트! 환각도 리얼해! 악! 아, 안 속아. 죽었어, 노루 씨 죽었…',
