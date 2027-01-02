@@ -19,6 +19,7 @@ export const Characters = {
   LG: 'Lee Gyeol',
   LH: 'Lee Heoun',
   LJH: 'Lee Jaheon',
+  LKH: 'Lee Kangheon',
   LSH: 'Lee Seonghae',
   LYW: 'Lee Yeonwha',
   LodgeKeeper: 'Lodge Keeper',

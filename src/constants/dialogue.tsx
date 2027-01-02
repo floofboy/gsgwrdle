@@ -111,10 +111,16 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.KJK,
   },
   {
+    kr: '워낙 상황이 미쳐 돌아가니까 목숨 부지도 어려울 거 아는데, 사실 이 어둠을 아예 폐기할 방법이 있어.',
+    eng: 'I know things are so insanely messed up that staying alive is hard enough already, but there actually is a way to completely dispose of this Darkness.',
+    chapter: 305,
+    character: Characters.LKH,
+  },
+  {
     kr: '청동아. 고맙다…',
     eng: 'Bronze-ah. Thank you...',
     chapter: 242,
-    character: Characters.RJK,
+    character: Characters.Choi,
   },
   {
     kr: '오오오무섭다바다의신이진노하셨다악한자가저해일에빨려들어간다무섭···',
@@ -165,6 +171,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.EHJ,
   },
   {
+    kr: '비켜 X발!',
+    eng: 'MOVE, YOU F*CKERS!',
+    chapter: 162,
+    character: Characters.BSH,
+  },
+  {
     kr: <em>[현무 1팀 파이팅]</em>,
     eng: <em>[Black Tortoise Team 1, fighting]</em>,
     chapter: 195,
@@ -181,6 +193,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'Yes. Go ahead and listen. We’re talking about my cat.',
     chapter: 269,
     character: Characters.EHJ,
+  },
+  {
+    kr: '진짜 대단한 회사야, 아무튼… 이 사태를 수습하고 싶어?',
+    eng: 'Seriously, what an unbelievable company. Anyway… you want to clean up this mess?',
+    chapter: 305,
+    character: Characters.LKH,
   },
   {
     kr: '한우맛 잡치기 힘든데, 그 힘든 걸 해내는구만. 역시 윗사람은 회식에 끼면 안 되는데.',
@@ -229,6 +247,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: '…I guess I was just something imitating someone who\'s already dead.',
     chapter: 404,
     character: Characters.JNS,
+  },
+  {
+    kr: '죽으려고도 했는데, 그러면 안 된다고 해서요. 그래서 다른 사람들을 살리려 했습니다. 그렇게 하면···',
+    eng: 'No, I shouldn’t say anything. I\'ll just… try to make friends with my colleagues here. I got this!',
+    chapter: 131,
+    character: Characters.KSE,
   },
   {
     kr: '죽으려고도 했는데, 그러면 안 된다고 해서요. 그래서 다른 사람들을 살리려 했습니다. 그렇게 하면···',
@@ -297,6 +321,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.Choi,
   },
   {
+    kr: '그래? 난 거짓말을 한 적은 없는데.',
+    eng: 'Really? I’ve never lied in my whole entire life.',
+    chapter: 72,
+    character: Characters.KSE,
+  },
+  {
     kr: '당신이 곧 현실에서 경험할 트라우마적 상황을 고려해 판단할 시, 이곳에 남는 것이 더 안전할 확률도 존재합니다.',
     eng: 'If you consider the traumatic situation you are about to experience in real life, there is a chance that staying here might actually be safer.',
     chapter: 335,
@@ -325,6 +355,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'Gold never crashes',
     chapter: 92,
     character: Characters.KJK,
+  },
+  {
+    kr: '흠, 꼰대 양반. 머릿속에 ‘백일몽 주식회사 직원’ 하면 편견 어린 대표 이미지 키워드들이 막 떠오르지 않습니까? 바로 그겁니다. 그런 녀석입니다.',
+    eng: 'Hm, you know, the old-fashioned type. When you hear ‘Daydream Inc. employee’, don’t the stereotypical, prejudice-filled keywords pop right into your head? That’s exactly it. That’s the kind of guy he is.',
+    chapter: 259,
+    character: Characters.EHJ,
   },
   {
     kr: '[내 가면이 성가실 줄이야….]',
@@ -363,6 +399,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.Haegeum,
   },
   {
+    kr: '둘 다 사는 방법이 정확히 어떤 건데.',
+    eng: 'So what exactly is this way for both of us to live?',
+    chapter: 198,
+    character: Characters.BSH,
+  },
+  {
     kr: '그럼 착한 친구가 아니게 만들어볼까?',
     eng: 'Then should we make you no longer a Good Friend?',
     chapter: 362,
@@ -399,6 +441,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.HYW,
   },
   {
+    kr: '친구는 서로의 다름을 이해하려고 노력하고, 그게 잘 안돼도 서로를 위해 주는 거 아닐까. …대화하면서 말이야.',
+    eng: 'Friends try to understand each other’s differences, and even when they can’t, they still care for one another… by talking things through.',
+    chapter: 86,
+    character: Characters.KSE,
+  },
+  {
     kr: '애사심이 투철하군. 다시 돌아오다니.',
     eng: 'You really are devoted to the company. To think you\'d come back.',
     chapter: 208,
@@ -427,6 +475,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'Therefore, as a representative, I urge that we not determine citizens\' eligibility for rescue in this manner.',
     chapter: 314,
     character: Characters.RJK,
+  },
+  {
+    kr: '나를 잃어버렸을 때, 한 치 앞이 보이지 않을 때, 혼몽과 번뇌로 세상이 흐려질 때. 그 소리를 듣고 따라오지. 깨닫게. 원래 내가 어떤 자였는지.',
+    eng: 'When you’ve lost yourself, when you can’t see an inch ahead, when the world blurs with confusion and doubt… follow the sound. Realize. Who you truly were.',
+    chapter: 223,
+    character: Characters.Haegeum,
   },
   {
     kr: '이 망할 새끼가 설마···',
@@ -463,6 +517,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: '······I think it would be okay if you showed a little more gratitude.',
     chapter: 140,
     character: Characters.GYE,
+  },
+  {
+    kr: '미안한데 나는 못 하거든. 행운을 빌어!',
+    eng: 'Sorry, but I can’t do it myself. Good luck!',
+    chapter: 305,
+    character: Characters.LKH,
   },
   {
     kr: '근데 제가 소원권이 필요한 건 맞더라도, 그 소원권을 탈 때까지 사는 것도 제 인생이니까요.',
@@ -525,6 +585,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.LJH,
   },
   {
+    kr: '진짜 고생 많이 했어. 깜짝 놀랐지? 이제 푹 자고 있어. 곧 돌아갈 거야.',
+    eng: 'You did so, so well. Bet you were scared, huh? You can sleep now. We’ll be heading back soon.',
+    chapter: 162,
+    character: Characters.Choi,
+  },
+  {
     kr: '감정에 휘둘려서 개인적 입장을 회사에 떠들고 다니는 짓은 호유원 같은 애송이나 하는 짓이란다.',
     eng: 'Letting your emotions get the better of you and talking about your personal views all over the company is something only a greenhorn like Ho Yu-won would do.',
     chapter: 222,
@@ -567,6 +633,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.LYW,
   },
   {
+    kr: '음, 지금 나한테는…… 친구라고 부를 만한 사람 자체가 없으니까…',
+    eng: 'Uh, well…… I don’t really have anyone I’d call a friend, so…',
+    chapter: 131,
+    character: Characters.KSE,
+  },
+  {
     kr: '번쩍번쩍번쩍번쩍… 안녕하십니까이밤의즐거움매일만나는새로운얼굴그리고친근한당신의사회자!안녕하십니까여긴심야토크… 우헤에에엑',
     eng: 'Flash, flash, flash, flash… HelloThejoyofthisnightanewfaceeverydayandyourfamiliarhostGoodeveningthisisTheLateNightTalk— BLAAAAARGH',
     chapter: 121,
@@ -595,6 +667,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'Oh, I get it. It\'s like a hazing ritual for newbies, right? \'Kill the person next to you\'... That\'s so typical.',
     chapter: 20,
     character: Characters.JNS,
+  },
+  {
+    kr: '믿습니다. 선배님들.',
+    eng: 'I believe in you, sunbaes.',
+    chapter: 162,
+    character: Characters.KSE,
   },
   {
     kr: '음··· 그냥··· 삼킬까···? 부스러기도 안 남기고··· 먹으면 될 것 같은데···?',
@@ -637,6 +715,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: '[You must hold out and wait for rescue. Even if it takes a long time, please don’t give up. We will do our best.]',
     chapter: 383,
     character: Characters.LG,
+  },
+  {
+    kr: '요원들 대다수가 그런 성향이기 때문에 더 우선순위에 넣어야 하는 겁니다. 안 그러면 쉽게… 자기 목숨을 포기하니까요. 요원을 살려야 더 많은 사람이 사는 겁니다.',
+    eng: 'That’s exactly why he should be prioritized. Most agents think like that. If you don’t prioritize them… they’ll give up their lives too easily. Saving the agent means saving more lives.',
+    chapter: 161,
+    character: Characters.RJK,
   },
   {
     kr: '우리 기관이··· 원래 그랬던가? 전엔 좀 달랐던 것 같은데···. 언제부턴지 그 원칙에 다들 목숨 걸더라.',
@@ -723,6 +807,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.Choi,
   },
   {
+    kr: '애초에 성립하지 않는 질문이라고 말씀드렸어야 했나? 친구인 사람이 없어서 괜찮다고 말하긴 조금 창피한데….',
+    eng: 'Should I have just pointed out that this question doesn’t even apply to me? Saying, ‘It’s fine because there aren’t any people I could call friends,’ sounds kind of embarrassing though….',
+    chapter: 131,
+    character: Characters.KSE,
+  },
+  {
     kr: '저 사람, 가면도 꼭 자기 같은 걸 뽑아가지고··· 염소가 서양권에서 악마의 상징인 거 아세요?',
     eng: 'That guy… he even managed to pick a mask that suits him. You know goats are a symbol of the devil in Western cultures, right?',
     chapter: 42,
@@ -759,10 +849,16 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.HYW,
   },
   {
-    kr: '집은 새롭게 만들 수 있지 않습니까.',
-    eng: 'Can\'t you build a new home?',
+    kr: '집은 새롭게 만들 수 있지 않습니까. 제가 했던 것처럼 말입니다.',
+    eng: 'Can\'t you build a new home? Just as I did.',
     chapter: 203,
     character: Characters.RJK,
+  },
+  {
+    kr: '난… 모르겠다. 사람 목숨에 등급 매기는 것도 아니고…. 그냥 동료라 살리고 싶은 게 낫지 않겠어?',
+    eng: 'I… I don’t know. It’s not like we can assign rankings to human lives…. Wouldn’t it be better to save him just because he’s a comrade?',
+    chapter: 161,
+    character: Characters.Choi,
   },
   {
     kr: '이제 와서 뭘 평범한 공무원처럼… 거참. 댁들 그… 만화에 나오는? 그런 거 아닙니까.',
@@ -793,6 +889,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'We have to shoot her.',
     chapter: 263,
     character: Characters.RJK,
+  },
+  {
+    kr: '…자기는 착한 사람 덕에 목숨 건졌으면 그런 이야기 하지 말죠?',
+    eng: '…If you owe your life to someone kind, you should stop saying things like that, don’t you think?',
+    chapter: 45,
+    character: Characters.GYE,
   },
   {
     kr: '그래, 듣는 사람들이 몽땅 연구자들이니까 말입디다. 이해하기 쉽게 씹어놓은 이유식은 3줄 요약 쇼츠나 원하는 연약한 현대인들한테 주시고!',
@@ -831,6 +933,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.JNS,
   },
   {
+    kr: '아이고, 삭신이야….',
+    eng: 'Aigoo, my back…',
+    chapter: 163,
+    character: Characters.Choi,
+  },
+  {
     kr: '이딴 상황에 쓰라고 준 건 아니었어. 근데 뭐, 상관없긴 해.',
     eng: 'It wasn\'t meant to be used in a situation like this. But, whatever, it doesn\'t really matter.',
     chapter: 114,
@@ -855,6 +963,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.Choi,
   },
   {
+    kr: '안 됐네.',
+    eng: 'Too bad.',
+    chapter: 3,
+    character: Characters.BSH,
+  },
+  {
     kr: '염려하지 마십시오. 이제 괜찮을 겁니다.',
     eng: 'Do not worry. It will be alright now.',
     chapter: 200,
@@ -877,6 +991,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'As long as it\'s not something like "I\'m going to blow up the company"... Wait, maybe it doesn\'t matter after all... In that case, please keep it a secret that I heard this, too...',
     chapter: 66,
     character: Characters.J3,
+  },
+  {
+    kr: '누군가는 은심장을 물려받고, 누군가는 카세트테이프를 물려받았다…라. 어울릴 사람을 잘 고르시는 편이 좋겠습니다.',
+    eng: 'Some people inherit a silver heart, while others inherit a cassette tape... or so they say. You\'d better choose someone who\'s a good match.',
+    chapter: 56,
+    character: Characters.RJK,
   },
   {
     kr: '네가 정말 요원인 데에 걸겠다. 양손으로 잡아서, 심신을 바로 하듯 들어라!',
@@ -907,6 +1027,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'Y’know, a real spy… would’ve made this hint disappear somewhere along the way. …Mr. Roe Deer.',
     chapter: 192,
     character: Characters.Choi,
+  },
+  {
+    kr: '참고로, 신입이 다 뒤져서 D조라는 별명이 있다.',
+    eng: 'By the way, they call us the ‘Death Squad’ because all the newbies die.',
+    chapter: 6,
+    character: Characters.EHJ,
   },
   {
     kr: '이 미친 새끼가.',
@@ -947,6 +1073,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.PMS,
   },
   {
+    kr: '예. 브라운이라는 명칭의 토크쇼 괴담 속 사회자를 당신의 정신 체계에서 제거하십시오.',
+    eng: 'Yes. Remove the talk-show ghost called Braun from your mental system.',
+    chapter: 257,
+    character: Characters.LJH,
+  },
+  {
     kr: '웃기고 있네. 이제 와서 그런 짓 좀 하지 말라니까요.',
     eng: 'That\'s ridiculous. I\'m telling you, stop doing that now.',
     chapter: 401,
@@ -977,6 +1109,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.LJH,
   },
   {
+    kr: '[맙소사.]',
+    eng: '[Good grief.]',
+    chapter: 258,
+    character: Characters.Braun,
+  },
+  {
     kr: '여러분은··· 정말로 착한 사람들이시네여. 제가 꼭 잊지 않고 갚아야겠어여.',
     eng: 'You all are... such kind people. I\'ll definitely make sure to repay you.',
     chapter: 269,
@@ -987,6 +1125,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: 'But just going to a world where bad people are gone is kind of lame. I want the bad people who are here now to die.',
     chapter: 354,
     character: Characters.LSH,
+  },
+  {
+    kr: '본인이 소유한 아이템에 대하여 200초 내로 설명하십시오.',
+    eng: 'Explain your item within 200 seconds.',
+    chapter: 44,
+    character: Characters.LJH,
   },
   {
     kr: '허어어어, 으악, 이 망할 마트! 환각도 리얼해! 악! 아, 안 속아. 죽었어, 노루 씨 죽었…',
@@ -1037,6 +1181,12 @@ export const DIALOGUES: Dialogue[] = [
     character: Characters.Choi,
   },
   {
+    kr: '어쨌든, 그래. 포도는 살려야지.',
+    eng: 'Anyway, yeah. We gotta save Grapes.',
+    chapter: 161,
+    character: Characters.Choi,
+  },
+  {
     kr: '저는 세상에 착한 사람들만 남았으면 좋겠어요.',
     eng: 'I wish there were only good people left in the world.',
     chapter: 354,
@@ -1059,6 +1209,18 @@ export const DIALOGUES: Dialogue[] = [
     eng: '-Show business, for heaven\'s sake! You guys are so boring. You\'re stuck in a rut, inflexible, and lack any charm that the public would find appealing.',
     chapter: 61,
     character: Characters.Braun,
+  },
+  {
+    kr: '꼭 착한 친구가 아니어도 돼. 그냥 친구면 됐지 뭐.',
+    eng: 'You don\'t have to be a good friend. Just a friend is fine.',
+    chapter: 127,
+    character: Characters.Braun,
+  },
+  {
+    kr: '저는 항상 약속을 지킨답니다. 지키질 못할 약속은 하지 않죠…. 절대로.',
+    eng: 'I always keep my promises. I never make a promise I can’t keep…. Absolutely.',
+    chapter: 206,
+    character: Characters.HYW,
   },
   {
     kr: '[버립시다, 친구!]',
@@ -1107,6 +1269,12 @@ export const DIALOGUES: Dialogue[] = [
     eng: '? Yes.',
     chapter: 259,
     character: Characters.LJH,
+  },
+  {
+    kr: '베테랑 요원들이 알아서 해주지 않을까….',
+    eng: 'The veteran agents will handle it, right….?',
+    chapter: 162,
+    character: Characters.KSE,
   },
   {
     kr: '코드네임을 비웃는 인성까지 그 회사답군.',

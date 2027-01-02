@@ -108,7 +108,6 @@ export default function Game() {
 
   const [gameNumber, setGameNumber] = useState(today + 1);
   const [answer, setAnswer] = useState(todaysAnswer);
-
   const gameDate = getDateFromGameNumber(gameNumber);
 
   if (!nostalgiaMode) {

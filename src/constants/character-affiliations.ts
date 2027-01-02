@@ -33,6 +33,7 @@ export const CHARACTER_AFFILIATIONS: Record<Character, Affiliation[]> = {
   [Characters.LG]: [Affilations.Bureau],
   [Characters.LH]: [Affilations.Church, Affilations.Darkness],
   [Characters.LJH]: [Affilations.Darkness, Affilations.Daydream],
+  [Characters.LKH]: [Affilations.Daydream],
   [Characters.LSH]: [Affilations.Daydream],
   [Characters.LYW]: [Affilations.Daydream],
   [Characters.LodgeKeeper]: [Affilations.Darkness],
